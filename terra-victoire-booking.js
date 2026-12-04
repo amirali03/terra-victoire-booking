@@ -69,7 +69,11 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
     if (!url && /^https?:\/\//i.test(raw)) url = raw;
     if (url) {
       if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      window.top.location.href = url;
+      // postMessage to parent (Webflow) to do the redirect — cross-origin iframes
+      // can't set window.top.location directly due to browser same-origin policy
+      window.parent.postMessage({ type: 'tv-redirect', url: url }, '*');
+      // Also try direct navigation as fallback (works when not in iframe)
+      setTimeout(() => { window.location.href = url; }, 100);
     } else {
       console.error('Webhook raw response:', raw);
       throw new Error('No checkout_url in response');
