@@ -55,27 +55,29 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
     const res = await fetch(MAKE_WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      redirect: 'manual'   // catch the 302 instead of following it
     });
-    // Parse as text first — Make sometimes returns plain text or JSON
+    // 302: Make sends Location header with Stripe URL
+    if (res.type === 'opaqueredirect' || res.status === 302 || res.status === 301) {
+      const loc = res.headers.get('Location');
+      const url = loc || null;
+      if (url) {
+        window.parent.postMessage({ type: 'tv-redirect', url }, '*');
+        setTimeout(() => { window.location.href = url; }, 100);
+        return;
+      }
+    }
+    // Fallback: try JSON body with checkout_url
     const raw = await res.text().then(t => t.trim());
     let url = null;
-    // Try JSON parse
-    try {
-      const data = JSON.parse(raw);
-      url = data.checkout_url || data.url || data.redirectUrl || null;
-    } catch (_) {}
-    // Fallback: if raw itself looks like a URL, use it directly
+    try { const d = JSON.parse(raw); url = d.checkout_url || d.url || null; } catch (_) {}
     if (!url && /^https?:\/\//i.test(raw)) url = raw;
     if (url) {
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      // postMessage to parent (Webflow) to do the redirect — cross-origin iframes
-      // can't set window.top.location directly due to browser same-origin policy
-      window.parent.postMessage({ type: 'tv-redirect', url: url }, '*');
-      // Also try direct navigation as fallback (works when not in iframe)
+      window.parent.postMessage({ type: 'tv-redirect', url }, '*');
       setTimeout(() => { window.location.href = url; }, 100);
     } else {
-      console.error('Webhook raw response:', raw);
+      console.error('Webhook raw response:', raw, 'status:', res.status);
       throw new Error('RAW: ' + raw);
     }
   } catch (e) {
