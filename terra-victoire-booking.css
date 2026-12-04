@@ -291,6 +291,34 @@ select.field-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 .month-btn.active{background:var(--color-blue);border-color:var(--color-blue);color:var(--color-white);}
 .month-btn.past{opacity:.35;cursor:not-allowed;}
 
+/* ── Camp detail modal ── */
+.tv-modal-overlay{position:fixed;inset:0;background:rgba(29,29,27,.55);backdrop-filter:blur(2px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:1.5rem;animation:tvFadeIn .18s ease;}
+@keyframes tvFadeIn{from{opacity:0}to{opacity:1}}
+.tv-modal{background:var(--bg-primary);border-radius:var(--radius-md);max-width:520px;width:100%;max-height:88vh;overflow-y:auto;padding:2.5rem 2rem 2rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.18);animation:tvSlideUp .22s ease;}
+@keyframes tvSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.tv-modal-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;background:var(--bg-secondary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-mid);font-size:1rem;line-height:1;transition:var(--transition);}
+.tv-modal-close:hover{background:var(--color-border);}
+.tv-modal-eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--color-blue);font-weight:700;margin-bottom:.4rem;}
+.tv-modal-title{font-family:var(--font-serif);font-size:2rem;color:var(--color-dark);margin-bottom:1.25rem;font-weight:400;}
+.tv-modal-body{font-size:.9rem;color:var(--color-mid);line-height:1.6;}
+.tv-modal-body p{margin-bottom:.75rem;}
+.tv-modal-body ul{padding-left:1.25rem;margin-bottom:.75rem;}
+.tv-modal-body ul li{margin-bottom:.3rem;}
+.tv-modal-body strong{font-weight:700;color:var(--color-dark);}
+.tv-modal-cta{margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;}
+
+/* ── btn-detail (En savoir plus) ── */
+.btn-detail{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-family:var(--font-sans);font-weight:600;color:var(--color-blue);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;margin-top:.5rem;letter-spacing:.01em;}
+.btn-detail svg{flex-shrink:0;}
+
+/* ── select-btn + modify-btn on payment step ── */
+.select-btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.45rem .9rem;border:1.5px solid var(--color-blue);border-radius:var(--radius-sm);color:var(--color-blue);background:transparent;cursor:pointer;font-family:var(--font-sans);font-weight:600;transition:var(--transition);}
+.select-btn:hover{background:var(--color-blue);color:var(--color-white);}
+
+/* ── Trial link inside annual ── */
+.trial-alt-link{display:block;text-align:center;margin-top:1.25rem;font-size:.85rem;color:var(--color-light);}
+.trial-alt-link a{color:var(--color-blue);font-weight:600;text-decoration:underline;cursor:pointer;}
+
 /* responsive */
 @media(max-width:600px){
   .booking-inner{padding:1.5rem 1rem 3rem;}
@@ -298,4 +326,6 @@ select.field-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
   .entry-title{font-size:2rem;}
   .btn-row{flex-direction:column;align-items:stretch;}
   .btn-primary{justify-content:center;}
+  .tv-modal{padding:1.75rem 1.25rem 1.5rem;}
+  .tv-modal-title{font-size:1.6rem;}
 }
