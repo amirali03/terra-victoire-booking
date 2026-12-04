@@ -57,10 +57,16 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (data.checkout_url) {
-      window.location.href = data.checkout_url;
+    // Parse as text first — Make sometimes returns plain text or malformed JSON
+    const raw = await res.text();
+    let data = {};
+    try { data = JSON.parse(raw); } catch (_) { data = {}; }
+    const url = data.checkout_url || data.url || data.redirectUrl || null;
+    if (url) {
+      // Use window.top so redirect escapes the Webflow iframe
+      window.top.location.href = url;
     } else {
+      console.error('Webhook raw response:', raw);
       throw new Error('No checkout_url in response');
     }
   } catch (e) {
@@ -1269,4 +1275,16 @@ function handleUrlParams() {
 // ─── Boot ─────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   handleUrlParams();
+
+  // ── Dynamic iframe height ──────────────────────────────────────
+  // Sends the document height to the parent Webflow page via postMessage
+  // so the iframe can resize automatically instead of using a fixed height.
+  function notifyHeight() {
+    const h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ type: 'tv-resize', height: h }, '*');
+  }
+  // Fire on load, then watch for DOM changes (step transitions)
+  notifyHeight();
+  const ro = new ResizeObserver(notifyHeight);
+  ro.observe(document.body);
 });
