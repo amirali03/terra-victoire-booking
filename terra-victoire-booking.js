@@ -57,15 +57,18 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    // Parse as text first — Make sometimes returns plain text or malformed JSON
-    const raw = await res.text();
-    let data = {};
-    try { data = JSON.parse(raw); } catch (_) { data = {}; }
-    let url = data.checkout_url || data.url || data.redirectUrl || null;
+    // Parse as text first — Make sometimes returns plain text or JSON
+    const raw = await res.text().then(t => t.trim());
+    let url = null;
+    // Try JSON parse
+    try {
+      const data = JSON.parse(raw);
+      url = data.checkout_url || data.url || data.redirectUrl || null;
+    } catch (_) {}
+    // Fallback: if raw itself looks like a URL, use it directly
+    if (!url && /^https?:\/\//i.test(raw)) url = raw;
     if (url) {
-      // Ensure absolute URL
       if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      // Use window.top so redirect escapes the Webflow iframe
       window.top.location.href = url;
     } else {
       console.error('Webhook raw response:', raw);
