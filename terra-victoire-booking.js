@@ -61,8 +61,10 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
     const raw = await res.text();
     let data = {};
     try { data = JSON.parse(raw); } catch (_) { data = {}; }
-    const url = data.checkout_url || data.url || data.redirectUrl || null;
+    let url = data.checkout_url || data.url || data.redirectUrl || null;
     if (url) {
+      // Ensure absolute URL
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
       // Use window.top so redirect escapes the Webflow iframe
       window.top.location.href = url;
     } else {
