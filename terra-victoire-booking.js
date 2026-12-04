@@ -54,9 +54,11 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
     const payload = buildPayload(eventType, extraData);
     const res = await fetch(MAKE_WEBHOOK, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      redirect: 'manual'   // catch the 302 instead of following it
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
     });
     // 302: Make sends Location header with Stripe URL
     if (res.type === 'opaqueredirect' || res.status === 302 || res.status === 301) {
