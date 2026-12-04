@@ -76,13 +76,13 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
       setTimeout(() => { window.location.href = url; }, 100);
     } else {
       console.error('Webhook raw response:', raw);
-      throw new Error('No checkout_url in response');
+      throw new Error('RAW: ' + raw);
     }
   } catch (e) {
     console.error('Checkout error:', e);
     if (btnEl) { btnEl.disabled = false; btnEl.textContent = tx('Réessayer', 'Try again'); }
     const errBox = document.getElementById('checkout-error');
-    if (errBox) { errBox.textContent = tx('Une erreur est survenue. Veuillez réessayer.', 'Something went wrong. Please try again.'); errBox.style.display = 'block'; }
+    if (errBox) { errBox.textContent = e.message; errBox.style.display = 'block'; }
   }
 }
 
