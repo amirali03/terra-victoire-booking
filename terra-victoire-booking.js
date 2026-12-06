@@ -309,7 +309,7 @@ function progressBar(steps, current) {
 }
 
 function backBtn(fn) {
-  return `<button class="back-btn" onclick="${fn}">
+  return `<button class="form-back-button" onclick="${fn}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
     ${tx('Retour', 'Back')}
   </button>`;
@@ -483,22 +483,22 @@ function showCampStep1() {
       const totalAvail = c.sessions.reduce((s, x) => s + x.available, 0);
       placesBadge = `<div class="places-badge"><span class="places-dot"></span>${totalAvail} ${tx('places restantes (toutes sessions)', 'places left (all sessions)')}</div>`;
     }
-    return `<div class="program-card${STATE.campId === c.id ? ' selected' : ''}" id="camp-card-${c.id}" onclick="selectCamp('${c.id}')">
-      <div class="program-card-top">
-        <div class="program-card-info">
-          <div class="program-card-eyebrow">${info.eyebrow}</div>
-          <div class="program-card-name">${info.name}</div>
+    return `<div class="program-item${STATE.campId === c.id ? ' selected' : ''}" id="camp-card-${c.id}" onclick="selectCamp('${c.id}')">
+      <div class="program-item-top">
+        <div class="program-item-info">
+          <div class="program-item-eyebrow">${info.eyebrow}</div>
+          <div class="program-item-name">${info.name}</div>
           ${placesBadge}
-          <div class="program-card-desc">${info.desc}</div>
-          <div class="program-card-tags">${tags}</div>
-          <div class="program-card-actions">
+          <div class="program-item-desc">${info.desc}</div>
+          <div class="program-item-tags">${tags}</div>
+          <div class="program-item-actions">
             <button class="btn-detail" onclick="event.stopPropagation();showCampDetail('${c.id}')">
               <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               ${tx('En savoir plus', 'Learn more')}
             </button>
           </div>
         </div>
-        <div class="program-card-radio"></div>
+        <div class="program-item-radio"></div>
       </div>
     </div>`;
   }).join('');
@@ -509,11 +509,11 @@ function showCampStep1() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 1 sur 5', 'Step 1 of 5')}</div>
-        <h2 class="step-title">${tx('Choisissez votre stage.', 'Choose your camp.')}</h2>
+        <h2 class="heading-style-h3">${tx('Choisissez votre stage.', 'Choose your camp.')}</h2>
         <p class="step-sub">${tx('Sélectionnez le stage auquel vous souhaitez participer.', 'Select the camp you want to attend.')}</p>
-        <div class="program-cards">${cards}</div>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToCampStep2()" ${STATE.campId ? '' : 'disabled'} id="camp1-next">${tx('Continuer', 'Continue')}</button>
+        <div class="program-items">${cards}</div>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToCampStep2()" ${STATE.campId ? '' : 'disabled'} id="camp1-next">${tx('Continuer', 'Continue')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -523,7 +523,7 @@ function showCampStep1() {
 
 function selectCamp(id) {
   STATE.campId = id; STATE.campWeeks = 1; STATE.campSession = null; STATE.campStartDate = null;
-  document.querySelectorAll('.program-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.program-item').forEach(c => c.classList.remove('selected'));
   const card = document.getElementById('camp-card-' + id);
   if (card) card.classList.add('selected');
   document.getElementById('camp1-next').removeAttribute('disabled');
@@ -566,7 +566,7 @@ function goToCampStep2() {
       <p style="margin-top:.5rem;font-size:.85rem;color:var(--color-light);">${tx('Total stage', 'Camp total')}: <strong>€${price.toLocaleString()}</strong></p>
       <div class="section-title" style="margin-top:1.25rem">${tx('Date de début (lundi)', 'Start date (Monday)')}</div>
       <div class="date-field-wrap">
-        <input id="camp-start" class="field-input" type="text" placeholder="${tx('Choisir un lundi', 'Pick a Monday')}" value="${STATE.campStartDate||''}">
+        <input id="camp-start" class="applicant-input-field" type="text" placeholder="${tx('Choisir un lundi', 'Pick a Monday')}" value="${STATE.campStartDate||''}">
       </div>`;
   }
 
@@ -576,11 +576,11 @@ function goToCampStep2() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 2 sur 5', 'Step 2 of 5')}</div>
-        <h2 class="step-title">${tx('Dates et durée.', 'Dates and duration.')}</h2>
+        <h2 class="heading-style-h3">${tx('Dates et durée.', 'Dates and duration.')}</h2>
         <p class="step-sub">${info.name}</p>
         ${dateSection}
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToCampStep3()">${tx('Continuer', 'Continue')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToCampStep3()">${tx('Continuer', 'Continue')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -637,7 +637,7 @@ function goToCampStep3() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 3 sur 5', 'Step 3 of 5')}</div>
-        <h2 class="step-title">${tx('Hébergement et options.', 'Accommodation and options.')}</h2>
+        <h2 class="heading-style-h3">${tx('Hébergement et options.', 'Accommodation and options.')}</h2>
         ${accommSection}
         <div class="section-title" style="margin-top:1.5rem">${tx('Transport aéroport / gare', 'Airport / station transfer')}</div>
         <label class="checkbox-item">
@@ -646,10 +646,10 @@ function goToCampStep3() {
           <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')} — €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
         </label>
         <div class="transfer-extra${STATE.transfer?' visible':''}" id="transfer-extra">
-          <div class="form-grid">
-            <div class="field">
-              <label class="field-label">${tx('Point de prise en charge', 'Pickup point')}</label>
-              <select class="field-input" onchange="STATE.transferPickup=this.value">
+          <div class="applicant-details-form">
+            <div class="applicant-details-field-wrapper">
+              <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Point de prise en charge', 'Pickup point')}</label>
+              <select class="applicant-input-field" onchange="STATE.transferPickup=this.value">
                 <option value="">${tx('Choisir…', 'Choose…')}</option>
                 <option value="airport">${tx('Aéroport', 'Airport')}</option>
                 <option value="station">${tx('Gare', 'Train station')}</option>
@@ -657,8 +657,8 @@ function goToCampStep3() {
             </div>
           </div>
         </div>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToCampStep4()">${tx('Continuer', 'Continue')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToCampStep4()">${tx('Continuer', 'Continue')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -686,30 +686,30 @@ function goToCampStep4() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 4 sur 5', 'Step 4 of 5')}</div>
-        <h2 class="step-title">${tx('Coordonnées du joueur.', 'Player details.')}</h2>
-        <div class="form-grid">
-          <div class="field">
-            <label class="field-label">${tx('Prénom et nom', 'Full name')} <span>*</span></label>
-            <input class="field-input" type="text" id="inp-player-name" value="${STATE.playerName}" placeholder="${tx('Nom complet du joueur', "Player's full name")}" oninput="STATE.playerName=this.value">
+        <h2 class="heading-style-h3">${tx('Coordonnées du joueur.', 'Player details.')}</h2>
+        <div class="applicant-details-form">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Prénom et nom', 'Full name')} <span>*</span></label>
+            <input class="applicant-input-field" type="text" id="inp-player-name" value="${STATE.playerName}" placeholder="${tx('Nom complet du joueur', "Player's full name")}" oninput="STATE.playerName=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Date de naissance', 'Date of birth')} <span>*</span></label>
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Date de naissance', 'Date of birth')} <span>*</span></label>
             <div class="date-field-wrap">
-              <input class="field-input" type="text" id="inp-dob" data-date="playerDob" value="${STATE.playerDob}" placeholder="dd/mm/yyyy">
+              <input class="applicant-input-field" type="text" id="inp-dob" data-date="playerDob" value="${STATE.playerDob}" placeholder="dd/mm/yyyy">
             </div>
           </div>
-          <div class="field" id="guardian-field" style="${isUnder18(STATE.playerDob)?'':'display:none'}">
-            <label class="field-label">${tx('Nom du responsable', 'Guardian name')} <span>*</span></label>
-            <input class="field-input" type="text" id="inp-guardian" value="${STATE.guardianName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.guardianName=this.value">
+          <div class="applicant-details-field-wrapper" id="guardian-field" style="${isUnder18(STATE.playerDob)?'':'display:none'}">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Nom du responsable', 'Guardian name')} <span>*</span></label>
+            <input class="applicant-input-field" type="text" id="inp-guardian" value="${STATE.guardianName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.guardianName=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Email', 'Email')} <span>*</span></label>
-            <input class="field-input" type="email" id="inp-email" value="${STATE.contactEmail}" placeholder="email@example.com" oninput="STATE.contactEmail=this.value">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Email', 'Email')} <span>*</span></label>
+            <input class="applicant-input-field" type="email" id="inp-email" value="${STATE.contactEmail}" placeholder="email@example.com" oninput="STATE.contactEmail=this.value">
             <div class="field-hint">${tx('Joueur si 18+ · Responsable si mineur', 'Player if 18+ · Guardian if under 18')}</div>
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Téléphone', 'Phone')} <span>*</span></label>
-            <input class="field-input" type="tel" id="inp-phone" data-phone value="${STATE.contactPhone}" placeholder="+33 6 00 00 00 00" oninput="STATE.contactPhone=this.value">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Téléphone', 'Phone')} <span>*</span></label>
+            <input class="applicant-input-field" type="tel" id="inp-phone" data-phone value="${STATE.contactPhone}" placeholder="+33 6 00 00 00 00" oninput="STATE.contactPhone=this.value">
           </div>
         </div>
         <div class="divider"></div>
@@ -733,8 +733,8 @@ function goToCampStep4() {
             </label>
           </div>
         </div>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToCampStep5()">${tx('Continuer vers le paiement', 'Continue to payment')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToCampStep5()">${tx('Continuer vers le paiement', 'Continue to payment')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -796,7 +796,7 @@ function goToCampStep5() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 5 sur 5', 'Step 5 of 5')}</div>
-        <h2 class="step-title">${tx('Paiement.', 'Payment.')}</h2>
+        <h2 class="heading-style-h3">${tx('Paiement.', 'Payment.')}</h2>
         <div class="review-box">
           <div class="review-title">${tx('RÉCAPITULATIF', 'SUMMARY')}</div>
           <div class="review-items">
@@ -836,8 +836,8 @@ function goToCampStep5() {
           </div>
         </div>
 
-        <div class="btn-row" style="margin-top:1.5rem">
-          <button id="camp-pay-btn" class="btn-primary blue" onclick="proceedToCheckout(this)">${tx('Payer avec Stripe', 'Pay with Stripe')}</button>
+        <div class="next-button-wrapper" style="margin-top:1.5rem">
+          <button id="camp-pay-btn" class="button is-black tv-pay-btn" onclick="proceedToCheckout(this)">${tx('Payer avec Stripe', 'Pay with Stripe')}</button>
           <button class="select-btn" onclick="goToCampStep2()">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             ${tx('Modifier ma sélection', 'Edit my selection')}
@@ -925,7 +925,7 @@ function showCampDetail(campId) {
       <div class="tv-modal-title">${info.name}</div>
       <div class="tv-modal-body">${info.detail || info.desc}</div>
       <div class="tv-modal-cta">
-        <button class="btn-primary" onclick="closeCampDetail();selectCamp('${campId}');goToCampStep2();">
+        <button class="button is-black" onclick="closeCampDetail();selectCamp('${campId}');goToCampStep2();">
           ${tx('Réserver ce stage', 'Book this camp')}
         </button>
       </div>
@@ -958,20 +958,20 @@ function showAnnualStep1() {
   const cards = Object.values(ANNUAL).map(p => {
     const info = p[STATE.lang];
     const tags = info.tags.map(t => `<span class="tag">${t}</span>`).join('');
-    return `<div class="program-card${STATE.annualId === p.id ? ' selected' : ''}" id="annual-card-${p.id}" onclick="selectAnnual('${p.id}')">
-      <div class="program-card-top">
-        <div class="program-card-info">
-          <div class="program-card-eyebrow">${info.eyebrow}</div>
-          <div class="program-card-name">${info.name}</div>
-          <div class="program-card-price">${tx('À partir de', 'From')} €${p.priceFrom.toLocaleString()}/mois</div>
-          <div class="program-card-desc">${info.desc}</div>
-          <div class="program-card-tags">${tags}</div>
-          <div class="program-card-tom">
+    return `<div class="program-item${STATE.annualId === p.id ? ' selected' : ''}" id="annual-card-${p.id}" onclick="selectAnnual('${p.id}')">
+      <div class="program-item-top">
+        <div class="program-item-info">
+          <div class="program-item-eyebrow">${info.eyebrow}</div>
+          <div class="program-item-name">${info.name}</div>
+          <div class="program-item-price">${tx('À partir de', 'From')} €${p.priceFrom.toLocaleString()}/mois</div>
+          <div class="program-item-desc">${info.desc}</div>
+          <div class="program-item-tags">${tags}</div>
+          <div class="program-item-tom">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             <a href="${TOM_PHONE_HREF}">${tx('Une question ? Appelez Tom', 'Have a question? Call Tom')}: ${TOM_PHONE}</a>
           </div>
         </div>
-        <div class="program-card-radio"></div>
+        <div class="program-item-radio"></div>
       </div>
     </div>`;
   }).join('');
@@ -983,11 +983,11 @@ function showAnnualStep1() {
       <div class="step-content">
         ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 1 sur 4', 'Step 1 of 4')}</div>
-        <h2 class="step-title">${tx('Choisissez votre programme.', 'Choose your programme.')}</h2>
+        <h2 class="heading-style-h3">${tx('Choisissez votre programme.', 'Choose your programme.')}</h2>
         <p class="step-sub">${tx('Programmes annuels pour joueurs à temps plein.', 'Year-round programmes for full-time players.')}</p>
-        <div class="program-cards">${cards}</div>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToAnnualStep2()" ${STATE.annualId ? '' : 'disabled'} id="annual1-next">${tx('Continuer', 'Continue')}</button>
+        <div class="program-items">${cards}</div>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToAnnualStep2()" ${STATE.annualId ? '' : 'disabled'} id="annual1-next">${tx('Continuer', 'Continue')}</button>
         </div>
         <div class="trial-alt-link">
           ${tx('Pas sûr(e) de votre choix ?', 'Not sure yet?')} <a onclick="startJourney('trial')">${tx('Découvrir avec un essai 2 jours (€150)', 'Try a 2-day trial (€150)')}</a>
@@ -1000,7 +1000,7 @@ function showAnnualStep1() {
 
 function selectAnnual(id) {
   STATE.annualId = id;
-  document.querySelectorAll('.program-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.program-item').forEach(c => c.classList.remove('selected'));
   const card = document.getElementById('annual-card-' + id);
   if (card) card.classList.add('selected');
   document.getElementById('annual1-next').removeAttribute('disabled');
@@ -1034,7 +1034,7 @@ function goToAnnualStep2() {
       <div class="step-content">
         ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 2 sur 4', 'Step 2 of 4')}</div>
-        <h2 class="step-title">${tx('Date de début et durée.', 'Start date and duration.')}</h2>
+        <h2 class="heading-style-h3">${tx('Date de début et durée.', 'Start date and duration.')}</h2>
         <p class="step-sub">${p[STATE.lang].name}</p>
         <div class="section-title">${tx('Mois de début souhaité', 'Preferred starting month')}</div>
         <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('La saison court du 1er septembre au 31 août.', 'The season runs from 1 September to 31 August.')}</p>
@@ -1042,8 +1042,8 @@ function goToAnnualStep2() {
         <div class="section-title" style="margin-top:1.5rem">${tx('Durée souhaitée', 'Desired duration')}</div>
         <div class="week-selector">${durationBtns}</div>
         ${STATE.duration && STATE.annualId ? `<p style="margin-top:.5rem;font-size:.85rem;color:var(--color-light);">${tx('Estimation', 'Estimate')}: <strong>${getDurationPrice()}</strong></p>` : ''}
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToAnnualStep3()">${tx('Continuer', 'Continue')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToAnnualStep3()">${tx('Continuer', 'Continue')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -1122,7 +1122,7 @@ function goToAnnualStep3() {
       <div class="step-content">
         ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 3 sur 4', 'Step 3 of 4')}</div>
-        <h2 class="step-title">${tx('Options du programme.', 'Programme options.')}</h2>
+        <h2 class="heading-style-h3">${tx('Options du programme.', 'Programme options.')}</h2>
         ${schoolSection}
         ${tournamentSection}
         <div class="section-title" style="margin-top:1.5rem">${tx('Hébergement', 'Accommodation')}</div>
@@ -1133,8 +1133,8 @@ function goToAnnualStep3() {
           <div class="checkbox-box"></div>
           <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')} — €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
         </label>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToAnnualStep4()">${tx('Continuer vers la candidature', 'Continue to application')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToAnnualStep4()">${tx('Continuer vers la candidature', 'Continue to application')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -1176,30 +1176,30 @@ function goToAnnualStep4() {
       <div class="step-content">
         ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 4 sur 4', 'Step 4 of 4')}</div>
-        <h2 class="step-title">${tx('Votre candidature.', 'Your application.')}</h2>
+        <h2 class="heading-style-h3">${tx('Votre candidature.', 'Your application.')}</h2>
         <p class="step-sub" style="margin-bottom:1.5rem;">${tx('Aucun paiement en ligne requis. Votre dossier sera étudié par notre équipe.', 'No online payment required. Your application will be reviewed by our team.')}</p>
-        <div class="form-grid">
-          <div class="field">
-            <label class="field-label">${tx('Prénom et nom du joueur', "Player's full name")} <span>*</span></label>
-            <input class="field-input" type="text" id="inp-player-name" value="${STATE.playerName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.playerName=this.value">
+        <div class="applicant-details-form">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Prénom et nom du joueur', "Player's full name")} <span>*</span></label>
+            <input class="applicant-input-field" type="text" id="inp-player-name" value="${STATE.playerName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.playerName=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Date de naissance', 'Date of birth')} <span>*</span></label>
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Date de naissance', 'Date of birth')} <span>*</span></label>
             <div class="date-field-wrap">
-              <input class="field-input" type="text" id="inp-dob" data-date="playerDob" value="${STATE.playerDob}" placeholder="dd/mm/yyyy">
+              <input class="applicant-input-field" type="text" id="inp-dob" data-date="playerDob" value="${STATE.playerDob}" placeholder="dd/mm/yyyy">
             </div>
           </div>
-          <div class="field" id="guardian-field" style="${isUnder18(STATE.playerDob)?'':'display:none'}">
-            <label class="field-label">${tx('Responsable légal', 'Guardian name')} <span>*</span></label>
-            <input class="field-input" type="text" value="${STATE.guardianName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.guardianName=this.value">
+          <div class="applicant-details-field-wrapper" id="guardian-field" style="${isUnder18(STATE.playerDob)?'':'display:none'}">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Responsable légal', 'Guardian name')} <span>*</span></label>
+            <input class="applicant-input-field" type="text" value="${STATE.guardianName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.guardianName=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Email', 'Email')} <span>*</span></label>
-            <input class="field-input" type="email" value="${STATE.contactEmail}" placeholder="email@example.com" oninput="STATE.contactEmail=this.value">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Email', 'Email')} <span>*</span></label>
+            <input class="applicant-input-field" type="email" value="${STATE.contactEmail}" placeholder="email@example.com" oninput="STATE.contactEmail=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Téléphone', 'Phone')} <span>*</span></label>
-            <input class="field-input" type="tel" data-phone value="${STATE.contactPhone}" placeholder="+33 6 00 00 00 00" oninput="STATE.contactPhone=this.value">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Téléphone', 'Phone')} <span>*</span></label>
+            <input class="applicant-input-field" type="tel" data-phone value="${STATE.contactPhone}" placeholder="+33 6 00 00 00 00" oninput="STATE.contactPhone=this.value">
           </div>
         </div>
         <div class="divider"></div>
@@ -1212,7 +1212,7 @@ function goToAnnualStep4() {
         <div class="application-box">
           <h3>${tx('Envoyer ma candidature', 'Submit my application')}</h3>
           <p>${tx('En envoyant ce formulaire, vous soumettez une demande d\'inscription. Cela ne constitue pas une confirmation d\'acceptation ni un engagement financier. Tom prendra contact avec vous pour discuter du programme et des prochaines étapes.', 'By submitting this form, you are making an application request. This does not constitute acceptance or a financial commitment. Tom will contact you to discuss the programme and next steps.')}</p>
-          <button class="btn-primary blue" onclick="submitApplication()">${tx('Envoyer ma candidature', 'Submit my application')}</button>
+          <button class="button is-black tv-pay-btn" onclick="submitApplication()">${tx('Envoyer ma candidature', 'Submit my application')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -1262,7 +1262,7 @@ function showTrialStep() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 1 sur 3', 'Step 1 of 3')}</div>
-        <h2 class="step-title">${tx('Essai 2 jours.', '2-day trial.')}</h2>
+        <h2 class="heading-style-h3">${tx('Essai 2 jours.', '2-day trial.')}</h2>
         <p class="step-sub">${tx('€150 · Payé en ligne · 2 jours consécutifs', '€150 · Paid online · 2 consecutive days')}</p>
         <div class="info-block" style="margin-bottom:1rem;">
           <p style="font-size:.85rem;font-weight:300;">${tx('Découvrez l\'académie avec 2 jours d\'entraînement complet. Si vous vous inscrivez ensuite à un programme annuel, les €150 seront remboursés ou déduits de votre inscription.', "Discover the academy with 2 full days of training. If you subsequently enrol in a year-round programme, the €150 will be refunded or deducted from your fees.")}</p>
@@ -1270,7 +1270,7 @@ function showTrialStep() {
         <div class="section-title">${tx('Choisissez votre date de début', 'Choose your start date')}</div>
         <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Sélectionnez le premier jour de votre essai. Le deuxième jour sera le lendemain.', 'Select the first day of your trial. The second day will be the following day.')}</p>
         <div class="date-field-wrap" style="max-width:300px;">
-          <input id="trial-start" class="field-input" type="text" placeholder="${tx('Choisir une date', 'Pick a date')}">
+          <input id="trial-start" class="applicant-input-field" type="text" placeholder="${tx('Choisir une date', 'Pick a date')}">
         </div>
         <div class="section-title" style="margin-top:1.5rem">${tx('Transport aéroport / gare (optionnel)', 'Airport / station transfer (optional)')}</div>
         <label class="checkbox-item">
@@ -1278,8 +1278,8 @@ function showTrialStep() {
           <div class="checkbox-box"></div>
           <span class="checkbox-label">${tx('Transfert aller-retour — €50', 'Return transfer — €50')}</span>
         </label>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToTrialStep2()">${tx('Continuer', 'Continue')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToTrialStep2()">${tx('Continuer', 'Continue')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -1295,29 +1295,29 @@ function goToTrialStep2() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 2 sur 3', 'Step 2 of 3')}</div>
-        <h2 class="step-title">${tx('Vos coordonnées.', 'Your details.')}</h2>
-        <div class="form-grid">
-          <div class="field">
-            <label class="field-label">${tx('Prénom et nom', 'Full name')} <span>*</span></label>
-            <input class="field-input" type="text" id="inp-player-name" value="${STATE.playerName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.playerName=this.value">
+        <h2 class="heading-style-h3">${tx('Vos coordonnées.', 'Your details.')}</h2>
+        <div class="applicant-details-form">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Prénom et nom', 'Full name')} <span>*</span></label>
+            <input class="applicant-input-field" type="text" id="inp-player-name" value="${STATE.playerName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.playerName=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Date de naissance', 'Date of birth')} <span>*</span></label>
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Date de naissance', 'Date of birth')} <span>*</span></label>
             <div class="date-field-wrap">
-              <input class="field-input" type="text" id="inp-dob" data-date="playerDob" value="${STATE.playerDob}" placeholder="dd/mm/yyyy">
+              <input class="applicant-input-field" type="text" id="inp-dob" data-date="playerDob" value="${STATE.playerDob}" placeholder="dd/mm/yyyy">
             </div>
           </div>
-          <div class="field" id="guardian-field" style="${isUnder18(STATE.playerDob)?'':'display:none'}">
-            <label class="field-label">${tx('Responsable légal', 'Guardian')} <span>*</span></label>
-            <input class="field-input" type="text" value="${STATE.guardianName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.guardianName=this.value">
+          <div class="applicant-details-field-wrapper" id="guardian-field" style="${isUnder18(STATE.playerDob)?'':'display:none'}">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Responsable légal', 'Guardian')} <span>*</span></label>
+            <input class="applicant-input-field" type="text" value="${STATE.guardianName}" placeholder="${tx('Nom complet', 'Full name')}" oninput="STATE.guardianName=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Email', 'Email')} <span>*</span></label>
-            <input class="field-input" type="email" value="${STATE.contactEmail}" placeholder="email@example.com" oninput="STATE.contactEmail=this.value">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Email', 'Email')} <span>*</span></label>
+            <input class="applicant-input-field" type="email" value="${STATE.contactEmail}" placeholder="email@example.com" oninput="STATE.contactEmail=this.value">
           </div>
-          <div class="field">
-            <label class="field-label">${tx('Téléphone', 'Phone')} <span>*</span></label>
-            <input class="field-input" type="tel" data-phone value="${STATE.contactPhone}" placeholder="+33 6 00 00 00 00" oninput="STATE.contactPhone=this.value">
+          <div class="applicant-details-field-wrapper">
+            <label class="text-size-small text-weight-medium text-style-allcaps">${tx('Téléphone', 'Phone')} <span>*</span></label>
+            <input class="applicant-input-field" type="tel" data-phone value="${STATE.contactPhone}" placeholder="+33 6 00 00 00 00" oninput="STATE.contactPhone=this.value">
           </div>
         </div>
         <div class="divider"></div>
@@ -1326,8 +1326,8 @@ function goToTrialStep2() {
           <div class="checkbox-box"></div>
           <span class="checkbox-label">${tx('Je consens au traitement de mes données personnelles par Terra Victoire.', 'I consent to Terra Victoire processing my personal data.')} *</span>
         </label>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="goToTrialPayment()">${tx('Continuer vers le paiement', 'Continue to payment')}</button>
+        <div class="next-button-wrapper">
+          <button class="button is-black" onclick="goToTrialPayment()">${tx('Continuer vers le paiement', 'Continue to payment')}</button>
         </div>
       </div>
       ${cartPanel()}
@@ -1351,7 +1351,7 @@ function goToTrialPayment() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 3 sur 3', 'Step 3 of 3')}</div>
-        <h2 class="step-title">${tx('Paiement.', 'Payment.')}</h2>
+        <h2 class="heading-style-h3">${tx('Paiement.', 'Payment.')}</h2>
         <div class="review-box">
           <div class="review-title">${tx('RÉCAPITULATIF', 'SUMMARY')}</div>
           <div class="review-items">
@@ -1362,8 +1362,8 @@ function goToTrialPayment() {
           </div>
           <div class="review-total"><span>${tx('Total', 'Total')}</span><span>€${total}</span></div>
         </div>
-        <div class="btn-row">
-          <button id="trial-pay-btn" class="btn-primary blue" onclick="sendWebhookAndCheckout('stripe_checkout', { payment_step: 'redirect_to_stripe' }, this)">${tx('Payer €'+total+' avec Stripe', 'Pay €'+total+' with Stripe')}</button>
+        <div class="next-button-wrapper">
+          <button id="trial-pay-btn" class="button is-black tv-pay-btn" onclick="sendWebhookAndCheckout('stripe_checkout', { payment_step: 'redirect_to_stripe' }, this)">${tx('Payer €'+total+' avec Stripe', 'Pay €'+total+' with Stripe')}</button>
         </div>
         <div id="checkout-error" style="display:none;margin-top:.75rem;padding:.75rem 1rem;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;color:#991b1b;font-size:.85rem;"></div>
         <p style="font-size:.75rem;color:var(--color-light);margin-top:.75rem;">${tx('Paiement sécurisé via Stripe.', 'Secure payment via Stripe.')}</p>
