@@ -278,7 +278,7 @@ function tx(fr, en) { return STATE.lang === 'fr' ? fr : en; }
 const root = document.getElementById('booking-root');
 
 function render(html) {
-  root.innerHTML = html;
+  root.innerHTML = `<div class="tv-screen">${html}</div>`;
   applyLang();
   attachInputListeners();
 }
@@ -286,7 +286,7 @@ function render(html) {
 function renderTemplate(id) {
   const tpl = document.getElementById(id);
   if (!tpl) return;
-  root.innerHTML = tpl.innerHTML;
+  root.innerHTML = `<div class="tv-screen">${tpl.innerHTML}</div>`;
   applyLang();
   attachInputListeners();
 }
@@ -973,9 +973,11 @@ function showAnnualStep1() {
         <div class="program-item-info">
           <div class="program-item-eyebrow">${info.eyebrow}</div>
           <div class="program-item-name">${info.name}</div>
-          <div class="program-item-price">${tx('À partir de', 'From')} €${p.priceFrom.toLocaleString()}/mois</div>
           <div class="program-item-desc">${info.desc}</div>
           <div class="program-item-tags">${tags}</div>
+          <div class="program-item-price-row">
+            <div class="program-item-price">${tx('À partir de', 'From')} €${p.priceFrom.toLocaleString()} /mois</div>
+          </div>
           <div class="program-item-tom">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             <a href="${TOM_PHONE_HREF}">${tx('Une question ? Appelez Tom', 'Have a question? Call Tom')}: ${TOM_PHONE}</a>
