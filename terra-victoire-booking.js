@@ -6,6 +6,12 @@ const TOM_PHONE = '+33 6 12 34 56 78';
 const TOM_PHONE_HREF = 'tel:+33612345678';
 const MAKE_WEBHOOK = 'https://hook.us2.make.com/e9ngcqdln9qnstadvh5xctpk290vrl7r';
 
+// flatpickr base config — French locale when available
+function getFpBase(extra) {
+  const locale = (typeof flatpickr !== 'undefined' && flatpickr.l10ns && flatpickr.l10ns.fr) ? flatpickr.l10ns.fr : undefined;
+  return { dateFormat: 'd/m/Y', disableMobile: true, locale, ...extra };
+}
+
 // ─── Webhook helper ───────────────────────────────────────────
 function buildPayload(eventType, extraData = {}) {
   const total = getCartTotal();
@@ -422,24 +428,24 @@ function updateCartPanel() {
 function attachInputListeners() {
   // date fields
   document.querySelectorAll('[data-date]').forEach(inp => {
-    flatpickr(inp, { dateFormat: 'd/m/Y', allowInput: true, disableMobile: true,
+    flatpickr(inp, getFpBase({ allowInput: true,
       onChange([d]) { const key = inp.getAttribute('data-date'); STATE[key] = inp.value; updateCartPanel(); }
-    });
+    }));
   });
   // flatpickr for camp start (only Mondays)
   const startInp = document.getElementById('camp-start');
   if (startInp) {
-    flatpickr(startInp, {
-      dateFormat: 'd/m/Y', allowInput: false, disableMobile: true,
+    flatpickr(startInp, getFpBase({
+      allowInput: false,
       disable: [d => d.getDay() !== 1],
       onChange([d]) { STATE.campStartDate = startInp.value; updateCartPanel(); }
-    });
+    }));
   }
   // trial date picker
   const trialInp = document.getElementById('trial-start');
   if (trialInp) {
-    flatpickr(trialInp, {
-      dateFormat: 'd/m/Y', allowInput: false, disableMobile: true,
+    flatpickr(trialInp, getFpBase({
+      allowInput: false,
       minDate: 'today',
       onChange([d]) {
         const d2 = new Date(d); d2.setDate(d2.getDate() + 1);
@@ -447,7 +453,7 @@ function attachInputListeners() {
         STATE.campStartDate = fmt(d) + ' – ' + fmt(d2);
         updateCartPanel();
       }
-    });
+    }));
   }
   // phone
   document.querySelectorAll('[data-phone]').forEach(inp => {
@@ -744,13 +750,13 @@ function goToCampStep4() {
   // DOB changes show/hide guardian
   const dobInp = document.getElementById('inp-dob');
   if (dobInp) {
-    flatpickr(dobInp, { dateFormat: 'd/m/Y', allowInput: true, disableMobile: true, maxDate: 'today',
+    flatpickr(dobInp, getFpBase({ allowInput: true, maxDate: 'today',
       onChange([d]) {
         STATE.playerDob = dobInp.value;
         const gf = document.getElementById('guardian-field');
         if (gf) gf.style.display = isUnder18(dobInp.value) ? '' : 'none';
       }
-    });
+    }));
   }
 }
 
@@ -1221,9 +1227,9 @@ function goToAnnualStep4() {
 
   const dobInp = document.getElementById('inp-dob');
   if (dobInp) {
-    flatpickr(dobInp, { dateFormat: 'd/m/Y', allowInput: true, disableMobile: true, maxDate: 'today',
+    flatpickr(dobInp, getFpBase({ allowInput: true, maxDate: 'today',
       onChange() { const gf = document.getElementById('guardian-field'); if (gf) gf.style.display = isUnder18(dobInp.value) ? '' : 'none'; }
-    });
+    }));
   }
 }
 
@@ -1336,9 +1342,9 @@ function goToTrialStep2() {
 
   const dobInp = document.getElementById('inp-dob');
   if (dobInp) {
-    flatpickr(dobInp, { dateFormat: 'd/m/Y', allowInput: true, disableMobile: true, maxDate: 'today',
+    flatpickr(dobInp, getFpBase({ allowInput: true, maxDate: 'today',
       onChange() { const gf = document.getElementById('guardian-field'); if (gf) gf.style.display = isUnder18(dobInp.value) ? '' : 'none'; }
-    });
+    }));
   }
 }
 
