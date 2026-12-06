@@ -65,6 +65,10 @@ function buildPayload(eventType, extraData = {}) {
     total_eur: total || null,
     deposit_eur: deposit || null,
     amount_charged_eur: paid || null,
+    // Stripe-ready amounts in cents (multiply EUR × 100, rounded to integer)
+    total_cents: Math.round((total || 0) * 100),
+    deposit_cents: Math.round((deposit || 0) * 100),
+    amount_charged_cents: Math.round((paid || 0) * 100),
     // For Make: append success_params to Stripe success_url
     // In Make: set Stripe success_url = "https://amirali03.github.io/terra-victoire-booking/?" + success_url_params
     success_url_params: successParams,
