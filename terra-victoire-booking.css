@@ -337,14 +337,14 @@ a { color: inherit; }
 }
 .program-item {
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   padding: 24px;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
   position: relative;
 }
 .program-item:hover { border-color: rgba(79,114,141,0.5); }
-.program-item.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
+.program-item.selected { border-color: var(--teal); }
 .program-item-top {
   display: flex;
   justify-content: space-between;
@@ -508,13 +508,13 @@ a { color: inherit; }
   justify-content: space-between;
   align-items: center;
   padding: 14px 20px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   cursor: pointer;
   transition: border-color 0.2s;
   position: relative;
 }
 .session-item:hover { border-color: rgba(29,29,27,0.4); }
-.session-item.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
+.session-item.selected { border-color: var(--teal); }
 .session-dates {
   font-size: 0.9375rem;
   font-weight: 400;
@@ -582,12 +582,12 @@ a { color: inherit; }
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   cursor: pointer;
   transition: border-color 0.2s;
 }
 .accomm-card:hover { border-color: rgba(29,29,27,0.4); }
-.accomm-card.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
+.accomm-card.selected { border-color: var(--teal); }
 .accomm-card-radio {
   width: 22px;
   height: 22px;
@@ -732,13 +732,13 @@ input[type=checkbox]:checked + .checkbox-box,
   margin-bottom: 2rem;
 }
 .payment-opt {
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   padding: 20px;
   cursor: pointer;
   transition: border-color 0.2s;
 }
 .payment-opt:hover { border-color: rgba(29,29,27,0.4); }
-.payment-opt.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
+.payment-opt.selected { border-color: var(--teal); }
 .payment-opt-top {
   display: flex;
   align-items: flex-start;
