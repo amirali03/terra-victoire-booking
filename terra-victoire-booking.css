@@ -306,13 +306,9 @@ a { color: inherit; }
   flex-direction: column;
   gap: 10px;
   cursor: pointer;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  transition: border-color 0.22s ease;
 }
-.entry-card:hover {
-  border-color: var(--teal);
-  box-shadow: 0 4px 18px rgba(79,114,141,0.1);
-  transform: translateY(-2px);
-}
+.entry-card:hover { border-color: var(--teal); }
 .entry-card-icon svg {
   width: 28px;
   height: 28px;
@@ -370,20 +366,30 @@ a { color: inherit; }
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
 }
-.program-item:hover {
-  border-color: rgba(79,114,141,0.5);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-}
-.program-item.selected {
-  border: 2px solid var(--teal);
-  background: var(--bg);
-  box-shadow: 0 2px 16px rgba(79,114,141,0.1);
-}
+.program-item:hover { border-color: rgba(79,114,141,0.5); }
+.program-item.selected { border: 2px solid var(--teal); }
 .program-item-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 20px;
+  gap: 24px;
+}
+/* Right column: big price + radio stacked */
+.program-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.program-item-price-big {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.1;
+  text-align: right;
+  white-space: nowrap;
 }
 .program-item-info { flex: 1; }
 .program-item-eyebrow {
@@ -481,6 +487,9 @@ a { color: inherit; }
 
 /* ── Detail button ───────────────────────────────────────── */
 .btn-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -1070,11 +1079,11 @@ textarea.field-input:focus { border-color: var(--dark); }
   text-transform: uppercase;
   padding: 1rem 1.75rem;
   border: 1px solid var(--dark);
-  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  transition: background 0.22s ease, border-color 0.22s ease;
   white-space: nowrap;
 }
-.btn-primary:hover { background: var(--navy); border-color: var(--navy); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(8,3,49,0.18); }
-.btn-primary:active { transform: translateY(0); box-shadow: none; }
+.btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+.btn-primary:active { background: var(--navy); }
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-primary.loading::after {
   content: '';
