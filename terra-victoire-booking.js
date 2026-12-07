@@ -283,8 +283,34 @@ function scrollToTop() {
   try { window.parent.postMessage({ type: 'tv-scroll-top' }, '*'); } catch(e) {}
 }
 
-function render(html) {
-  root.innerHTML = `<div class="tv-screen">${html}</div>`;
+function render(html, isEntry) {
+  if (isEntry) {
+    // Entry/home screen: full fade (no progress bar)
+    root.innerHTML = `<div class="tv-screen tv-entry-anim">${html}</div>`;
+  } else {
+    // Step screens: extract progress bar (first element), animate only the content below
+    // We inject the full html and immediately split the progress-bar from the rest
+    // by wrapping only non-progress content in tv-step-content-anim
+    root.innerHTML = `<div class="tv-screen">${html}</div>`;
+    // After injection, wrap everything after .progress-bar in the anim class
+    const screen = root.querySelector('.tv-screen');
+    const bar = screen.querySelector('.progress-bar');
+    if (bar) {
+      // Collect all siblings after the bar
+      const toWrap = [];
+      let el = bar.nextSibling;
+      while (el) { toWrap.push(el); el = el.nextSibling; }
+      if (toWrap.length) {
+        const wrap = document.createElement('div');
+        wrap.className = 'tv-step-content-anim';
+        bar.after(wrap);
+        toWrap.forEach(n => wrap.appendChild(n));
+      }
+    } else {
+      // No progress bar — animate the whole thing
+      screen.classList.add('tv-step-content-anim');
+    }
+  }
   scrollToTop();
   applyLang();
   attachInputListeners();
@@ -293,7 +319,7 @@ function render(html) {
 function renderTemplate(id) {
   const tpl = document.getElementById(id);
   if (!tpl) return;
-  root.innerHTML = `<div class="tv-screen">${tpl.innerHTML}</div>`;
+  root.innerHTML = `<div class="tv-screen tv-entry-anim">${tpl.innerHTML}</div>`;
   scrollToTop();
   applyLang();
   attachInputListeners();
@@ -302,7 +328,7 @@ function renderTemplate(id) {
 // ─── Entry ────────────────────────────────────────────────────
 function showEntry() {
   STATE = { ...STATE, journey: null, step: 0, campId: null, campWeeks: 1, campStartDate: null, campSession: null, accomm: 'none', transfer: false, annualId: null, startMonth: null, duration: null, schoolLevel: null, tournaments: 0, annualAccomm: 'none', paymentMode: 'full' };
-  renderTemplate('tpl-entry');
+  renderTemplate('tpl-entry'); // renderTemplate always uses entry anim
 }
 
 function startJourney(type) {

@@ -7,8 +7,8 @@
   --dark:     #1d1d1b;
   --navy:     #080331;
   --teal:     #4f728d;
-  --muted:    rgba(29,29,27,0.4);
-  --border:   rgba(29,29,27,0.18);
+  --muted:    rgba(29,29,27,0.55);
+  --border:   rgba(29,29,27,0.28);
   --red:      #c0392b;
   --serif:    'Cormorant', Georgia, serif;
   --sans:     'Nunito Sans', sans-serif;
@@ -63,99 +63,96 @@ a { color: inherit; }
 .lang-sep        { color: var(--muted); font-size: 0.8rem; }
 
 /* ── Progress bar ────────────────────────────────────────── */
-/* Structure (from JS):
-   .progress-bar
-     .progress-step(.active|.done)
-       .progress-circle   — the numbered circle
-       .progress-label    — step name below
-       .progress-line     — horizontal line to the right (absent on last step)
-*/
 .progress-bar {
   display: flex;
   align-items: flex-start;
   margin-bottom: 2.5rem;
   padding-top: 1.5rem;
+  padding-bottom: 1.25rem;
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--bg);
-  padding-bottom: 1rem;
 }
-/* Each step: circle top-left, label below circle, line extends right at circle-mid-height */
+/* Each step: circle | line(flex-1) ; label centered below circle */
 .progress-step {
   display: grid;
-  grid-template-columns: 32px 1fr;
-  grid-template-rows: 32px auto;
-  align-items: start;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: 40px auto;
+  align-items: center;
   flex: 1;
 }
 .progress-step:last-child {
-  grid-template-columns: 32px;
+  grid-template-columns: 40px;
   flex: 0 0 auto;
 }
+/* Circle */
 .progress-circle {
   grid-column: 1;
   grid-row: 1;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: transparent;
-  border: 1.5px solid var(--border);
+  border: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--muted);
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
   z-index: 1;
 }
 .progress-step.active .progress-circle {
   background: var(--dark);
   border-color: var(--dark);
   color: #fff;
-  font-weight: 600;
+  font-weight: 700;
 }
 .progress-step.done .progress-circle {
   background: var(--dark);
   border-color: var(--dark);
   color: #fff;
 }
-/* label sits below the circle in col 1, row 2 — overflows centered */
+/* Label — centered under circle, overflows freely */
 .progress-label {
   grid-column: 1;
   grid-row: 2;
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 400;
   color: var(--muted);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  margin-top: 6px;
+  margin-top: 8px;
   text-align: center;
   position: relative;
   left: 50%;
   transform: translateX(-50%);
+  transition: color 0.35s ease;
 }
 .progress-step.active .progress-label { color: var(--dark); font-weight: 600; }
 .progress-step.done   .progress-label { color: var(--muted); }
-/* line fills col 2, row 1, vertically centered at circle mid */
+/* Line — grid col 2, row 1, centered vertically */
 .progress-line {
   grid-column: 2;
   grid-row: 1;
   height: 3px;
   background: var(--border);
   align-self: center;
-  min-width: 16px;
-  border-radius: 2px;
+  min-width: 20px;
+  border-radius: 0;
+  transition: background 0.35s ease;
 }
 .progress-step.done   .progress-line { background: var(--dark); }
 .progress-step.active .progress-line { background: var(--dark); }
 
 /* ── Screen entrance animation ───────────────────────────── */
 @keyframes tv-fade-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes tv-fade-in {
@@ -163,27 +160,36 @@ a { color: inherit; }
   to   { opacity: 1; }
 }
 
-/* Applied by render() to the injected content wrapper */
-.tv-screen {
-  animation: tv-fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Only the step content block animates — progress bar stays static */
+.tv-screen { }
+.tv-step-content-anim {
+  animation: tv-fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-/* Stagger children slightly */
-.tv-screen .progress-bar    { animation: tv-fade-in 0.25s ease both 0.04s; }
-.tv-screen .step-eyebrow    { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.06s; }
-.tv-screen .step-heading    { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.1s; }
-.tv-screen .step-sub        { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.13s; }
-.tv-screen .program-items,
-.tv-screen .session-list,
-.tv-screen .accomm-cards,
-.tv-screen .payment-options,
-.tv-screen .form-fields     { animation: tv-fade-up 0.35s cubic-bezier(0.22,1,0.36,1) both 0.18s; }
-.tv-screen .btn-row         { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.22s; }
-.tv-screen .cart-panel      { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.1s; }
+/* Stagger children within the content block */
+.tv-step-content-anim .back-btn        { animation: tv-fade-in 0.22s ease both 0s; }
+.tv-step-content-anim .step-eyebrow    { animation: tv-fade-up 0.28s cubic-bezier(0.22,1,0.36,1) both 0.04s; }
+.tv-step-content-anim .step-heading    { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.07s; }
+.tv-step-content-anim .step-sub        { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.1s; }
+.tv-step-content-anim .program-items,
+.tv-step-content-anim .session-list,
+.tv-step-content-anim .accomm-cards,
+.tv-step-content-anim .payment-options,
+.tv-step-content-anim .form-fields,
+.tv-step-content-anim .info-block      { animation: tv-fade-up 0.32s cubic-bezier(0.22,1,0.36,1) both 0.12s; }
+.tv-step-content-anim .btn-row         { animation: tv-fade-up 0.28s cubic-bezier(0.22,1,0.36,1) both 0.18s; }
+.tv-step-content-anim .cart-panel      { animation: tv-fade-up 0.28s cubic-bezier(0.22,1,0.36,1) both 0.08s; }
+
+/* Entry screen (home) keeps its own full fade */
+.tv-entry-anim {
+  animation: tv-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 /* Respect user reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .tv-screen,
-  .tv-screen * { animation: none !important; transition: none !important; }
+  .tv-step-content-anim,
+  .tv-step-content-anim *,
+  .tv-entry-anim,
+  .tv-entry-anim * { animation: none !important; transition: none !important; }
 }
 
 /* ── Step layout (content + optional sidebar) ────────────── */
@@ -375,7 +381,7 @@ a { color: inherit; }
   position: relative;
 }
 .program-item:hover { border-color: rgba(79,114,141,0.5); }
-.program-item.selected { border-color: var(--teal); outline: 1px solid var(--teal); }
+.program-item.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
 .program-item-top {
   display: flex;
   justify-content: space-between;
@@ -545,7 +551,7 @@ a { color: inherit; }
   position: relative;
 }
 .session-item:hover { border-color: rgba(29,29,27,0.4); }
-.session-item.selected { border-color: var(--teal); outline: 1px solid var(--teal); }
+.session-item.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
 .session-dates {
   font-size: 0.9375rem;
   font-weight: 400;
@@ -618,7 +624,7 @@ a { color: inherit; }
   transition: border-color 0.2s;
 }
 .accomm-card:hover { border-color: rgba(29,29,27,0.4); }
-.accomm-card.selected { border-color: var(--teal); outline: 1px solid var(--teal); }
+.accomm-card.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
 .accomm-card-radio {
   width: 22px;
   height: 22px;
@@ -769,7 +775,7 @@ input[type=checkbox]:checked + .checkbox-box,
   transition: border-color 0.2s;
 }
 .payment-opt:hover { border-color: rgba(29,29,27,0.4); }
-.payment-opt.selected { border-color: var(--teal); outline: 1px solid var(--teal); }
+.payment-opt.selected { border-color: var(--teal); outline: 2px solid var(--teal); }
 .payment-opt-top {
   display: flex;
   align-items: flex-start;
