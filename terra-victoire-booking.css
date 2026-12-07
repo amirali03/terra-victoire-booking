@@ -440,16 +440,14 @@ a { color: inherit; }
   border: 1px solid var(--border);
   padding: 3px 8px;
 }
-.program-item-tom {
+.program-item-tom,
+.program-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
   font-size: 0.75rem;
   color: var(--teal);
-  margin-top: 4px;
-}
-.program-item-actions {
-  margin-top: 12px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
 }
 /* Checkmark indicator — top-right corner */
 .program-item-radio {
