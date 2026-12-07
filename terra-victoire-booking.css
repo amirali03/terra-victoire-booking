@@ -23,21 +23,24 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
 input, select, textarea { font-family: inherit; color: inherit; }
 svg { display: block; }
 a { color: inherit; }
 
-/* ── Wrapper ─────────────────────────────────────────────── */
+/* ── Wrapper — no padding/max-width; Webflow handles container ── */
 .booking-wrap {
-  min-height: 100vh;
+  width: 100%;
+  min-height: 100%;
   background: var(--bg);
-  padding: 0 2.5rem 5rem;
+  padding: 0;
 }
 .booking-inner {
-  max-width: 920px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 /* ── Lang bar ────────────────────────────────────────────── */
