@@ -1525,9 +1525,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Dynamic iframe height ──────────────────────────────────────
   // Sends the document height to the parent Webflow page via postMessage
   // so the iframe can resize automatically instead of using a fixed height.
+  // Debounced so rapid cart updates don't cause repeated iframe resizes/jerks.
+  let _lastH = 0, _resizeTimer = null;
   function notifyHeight() {
-    const h = document.documentElement.scrollHeight;
-    window.parent.postMessage({ type: 'tv-resize', height: h }, '*');
+    clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(() => {
+      const h = document.documentElement.scrollHeight;
+      if (h !== _lastH) { _lastH = h; window.parent.postMessage({ type: 'tv-resize', height: h }, '*'); }
+    }, 80);
   }
   // Fire on load, then watch for DOM changes (step transitions)
   notifyHeight();
