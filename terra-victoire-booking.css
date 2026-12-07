@@ -150,47 +150,10 @@ a { color: inherit; }
 .progress-step.done   .progress-line { background: var(--dark); }
 .progress-step.active .progress-line { background: var(--dark); }
 
-/* ── Screen entrance animation ───────────────────────────── */
-@keyframes tv-fade-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes tv-fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* Only the step content block animates — progress bar stays static */
+/* ── No screen animations — progress bar transitions only ─── */
 .tv-screen { }
-.tv-step-content-anim {
-  animation: tv-fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-/* Stagger children within the content block */
-.tv-step-content-anim .back-btn        { animation: tv-fade-in 0.22s ease both 0s; }
-.tv-step-content-anim .step-eyebrow    { animation: tv-fade-up 0.28s cubic-bezier(0.22,1,0.36,1) both 0.04s; }
-.tv-step-content-anim .step-heading    { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.07s; }
-.tv-step-content-anim .step-sub        { animation: tv-fade-up 0.3s cubic-bezier(0.22,1,0.36,1) both 0.1s; }
-.tv-step-content-anim .program-items,
-.tv-step-content-anim .session-list,
-.tv-step-content-anim .accomm-cards,
-.tv-step-content-anim .payment-options,
-.tv-step-content-anim .form-fields,
-.tv-step-content-anim .info-block      { animation: tv-fade-up 0.32s cubic-bezier(0.22,1,0.36,1) both 0.12s; }
-.tv-step-content-anim .btn-row         { animation: tv-fade-up 0.28s cubic-bezier(0.22,1,0.36,1) both 0.18s; }
-.tv-step-content-anim .cart-panel      { animation: tv-fade-up 0.28s cubic-bezier(0.22,1,0.36,1) both 0.08s; }
-
-/* Entry screen (home) keeps its own full fade */
-.tv-entry-anim {
-  animation: tv-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Respect user reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .tv-step-content-anim,
-  .tv-step-content-anim *,
-  .tv-entry-anim,
-  .tv-entry-anim * { animation: none !important; transition: none !important; }
-}
+.tv-step-content-anim { }
+.tv-entry-anim { }
 
 /* ── Step layout (content + optional sidebar) ────────────── */
 .step-layout {
