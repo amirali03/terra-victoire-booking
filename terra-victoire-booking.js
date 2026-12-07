@@ -277,8 +277,15 @@ function tx(fr, en) { return STATE.lang === 'fr' ? fr : en; }
 // ─── Root renderer ────────────────────────────────────────────
 const root = document.getElementById('booking-root');
 
+function scrollToTop() {
+  // scroll the iframe's own window to top; also postMessage parent in case iframe doesn't scroll
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  try { window.parent.postMessage({ type: 'tv-scroll-top' }, '*'); } catch(e) {}
+}
+
 function render(html) {
   root.innerHTML = `<div class="tv-screen">${html}</div>`;
+  scrollToTop();
   applyLang();
   attachInputListeners();
 }
@@ -287,6 +294,7 @@ function renderTemplate(id) {
   const tpl = document.getElementById(id);
   if (!tpl) return;
   root.innerHTML = `<div class="tv-screen">${tpl.innerHTML}</div>`;
+  scrollToTop();
   applyLang();
   attachInputListeners();
 }

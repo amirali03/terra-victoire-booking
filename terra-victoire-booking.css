@@ -35,7 +35,6 @@ a { color: inherit; }
 /* ── Wrapper — no padding/max-width; Webflow handles container ── */
 .booking-wrap {
   width: 100%;
-  min-height: 100%;
   background: var(--bg);
   padding: 0;
 }
@@ -994,7 +993,7 @@ textarea.field-input:focus { border-color: var(--dark); }
   width: 260px;
   flex-shrink: 0;
   position: sticky;
-  top: 20px;
+  top: 110px;
 }
 .cart-title {
   font-size: 0.65rem;
