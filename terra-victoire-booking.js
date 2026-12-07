@@ -338,7 +338,7 @@ function tomBanner() {
   </div>`;
 }
 
-function cartPanel() {
+function cartPanelContent() {
   const items = getCartItems();
   const total = getCartTotal();
   const deposit = Math.round(total * 0.3);
@@ -359,11 +359,11 @@ function cartPanel() {
       }
     }
   }
+  return `<div class="cart-title">${tx('Ma sélection', 'My selection')}</div>${content}`;
+}
 
-  return `<div class="cart-panel" id="cart-panel">
-    <div class="cart-title">${tx('Ma sélection', 'My selection')}</div>
-    ${content}
-  </div>`;
+function cartPanel() {
+  return `<div class="cart-panel" id="cart-panel">${cartPanelContent()}</div>`;
 }
 
 function getCartItems() {
@@ -426,7 +426,7 @@ function getCartTotal() {
 
 function updateCartPanel() {
   const el = document.getElementById('cart-panel');
-  if (el) el.outerHTML = cartPanel();
+  if (el) el.innerHTML = cartPanelContent();
 }
 
 function attachInputListeners() {

@@ -76,6 +76,11 @@ a { color: inherit; }
   align-items: flex-start;
   margin-bottom: 2.5rem;
   padding-top: 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  padding-bottom: 1rem;
 }
 /* Each step: circle top-left, label below circle, line extends right at circle-mid-height */
 .progress-step {
@@ -137,10 +142,11 @@ a { color: inherit; }
 .progress-line {
   grid-column: 2;
   grid-row: 1;
-  height: 1px;
+  height: 3px;
   background: var(--border);
   align-self: center;
   min-width: 16px;
+  border-radius: 2px;
 }
 .progress-step.done .progress-line { background: var(--dark); }
 .progress-step.active .progress-line { background: var(--border); }
