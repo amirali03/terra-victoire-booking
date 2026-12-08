@@ -137,12 +137,12 @@ async function sendWebhookApplication() {
 const CAMPS = {
   'elite-20': {
     id: 'elite-20',
-    fr: { name: 'Élite Performance', eyebrow: '20h / semaine', desc: 'Un stage haute intensité conçu pour comprimer des mois de progression en semaines concentrées de travail technique, physique et mental.', tags: ['Âges 10–15', '€850/semaine'],
+    fr: { name: 'Élite Performance', eyebrow: '20h / semaine', desc: 'Un stage haute intensité conçu pour comprimer des mois de progression en semaines concentrées de travail technique, physique et mental.', tags: ['Âges 10–15'],
       detail: `<p>Le stage Élite Performance 20h est conçu pour les jeunes joueurs (10–15 ans) souhaitant progresser rapidement dans un environnement structuré et exigeant.</p>
       <ul><li><strong>20 heures</strong> d'entraînement par semaine</li><li>Travail technique, physique et mental quotidien</li><li>Suivi individuel par nos entraîneurs certifiés</li><li>Groupes de 4 à 6 joueurs de niveau homogène</li><li>Repas du midi inclus</li></ul>
       <p>Durée flexible : 1, 2 ou 3 semaines. Les lundis uniquement.</p>`
     },
-    en: { name: 'Élite Performance', eyebrow: '20h / week', desc: 'A high-intensity camp designed to compress months of progress into concentrated weeks of technical, physical and mental work.', tags: ['Ages 10–15', '€850/week'],
+    en: { name: 'Élite Performance', eyebrow: '20h / week', desc: 'A high-intensity camp designed to compress months of progress into concentrated weeks of technical, physical and mental work.', tags: ['Ages 10–15'],
       detail: `<p>The Élite Performance 20h camp is designed for young players (10–15) who want to progress rapidly in a structured, demanding environment.</p>
       <ul><li><strong>20 hours</strong> of training per week</li><li>Daily technical, physical and mental work</li><li>Individual follow-up by certified coaches</li><li>Groups of 4 to 6 players of homogeneous level</li><li>Lunch included</li></ul>
       <p>Flexible duration: 1, 2 or 3 weeks. Mondays only.</p>`
@@ -151,12 +151,12 @@ const CAMPS = {
   },
   'elite-30': {
     id: 'elite-30',
-    fr: { name: 'Élite Performance Intensif', eyebrow: '30h / semaine', desc: 'Un stage haute intensité conçu pour comprimer des mois de progression en semaines concentrées de travail technique, physique et mental.', tags: ['Âges 15+', '€1 250/semaine'],
+    fr: { name: 'Élite Performance Intensif', eyebrow: '30h / semaine', desc: 'Un stage haute intensité conçu pour comprimer des mois de progression en semaines concentrées de travail technique, physique et mental.', tags: ['Âges 15+'],
       detail: `<p>Le stage Élite Performance 30h est notre offre la plus intensive, destinée aux joueurs de 15 ans et plus visant le circuit professionnel ou les classements nationaux.</p>
       <ul><li><strong>30 heures</strong> d'entraînement par semaine</li><li>Entraînement le soir inclus (préparation physique avancée)</li><li>Vidéo-analyse de match</li><li>Préparation mentale avec un spécialiste</li><li>Repas du midi et dîner inclus</li></ul>
       <p>Durée flexible : 1, 2 ou 3 semaines. Les lundis uniquement.</p>`
     },
-    en: { name: 'Élite Performance Intensive', eyebrow: '30h / week', desc: 'A high-intensity camp designed to compress months of progress into concentrated weeks of technical, physical and mental work.', tags: ['Ages 15+', '€1,250/week'],
+    en: { name: 'Élite Performance Intensive', eyebrow: '30h / week', desc: 'A high-intensity camp designed to compress months of progress into concentrated weeks of technical, physical and mental work.', tags: ['Ages 15+'],
       detail: `<p>The Élite Performance 30h camp is our most intensive offering, aimed at players 15+ targeting the professional circuit or top national rankings.</p>
       <ul><li><strong>30 hours</strong> of training per week</li><li>Evening training sessions included (advanced physical preparation)</li><li>Match video analysis</li><li>Mental preparation with a specialist</li><li>Lunch and dinner included</li></ul>
       <p>Flexible duration: 1, 2 or 3 weeks. Mondays only.</p>`
@@ -165,12 +165,12 @@ const CAMPS = {
   },
   'humanfab': {
     id: 'humanfab',
-    fr: { name: 'HumanFab Performance Camp', eyebrow: '5 jours', desc: 'Une expérience unique de 5 jours combinant entraînement tennis de haut niveau avec un bilan de performance complet chez HumanFab.', tags: ['5 jours', '€2 700'],
+    fr: { name: 'HumanFab Performance Camp', eyebrow: '5 jours', desc: 'Une expérience unique de 5 jours combinant entraînement tennis de haut niveau avec un bilan de performance complet chez HumanFab.', tags: ['5 jours'],
       detail: `<p>Une expérience unique de 5 jours qui combine le meilleur du tennis de haut niveau et de la science du sport moderne.</p>
       <ul><li>Bilan de performance complet chez <strong>HumanFab</strong> (biomécanique, puissance, mobilité)</li><li>Entraînement tennis intensif adapté à votre profil biomécanique</li><li>Rapport de performance détaillé remis à l'issue du stage</li><li>Accès aux équipements HumanFab (salle de force, récupération)</li></ul>
       <p>Places très limitées par session (4 à 6 joueurs maximum).</p>`
     },
-    en: { name: 'HumanFab Performance Camp', eyebrow: '5 days', desc: 'A unique 5-day experience combining high-level tennis training with a comprehensive performance assessment at HumanFab.', tags: ['5 days', '€2,700'],
+    en: { name: 'HumanFab Performance Camp', eyebrow: '5 days', desc: 'A unique 5-day experience combining high-level tennis training with a comprehensive performance assessment at HumanFab.', tags: ['5 days'],
       detail: `<p>A unique 5-day experience combining the best of high-level tennis and modern sports science.</p>
       <ul><li>Full performance assessment at <strong>HumanFab</strong> (biomechanics, power, mobility)</li><li>Intensive tennis training adapted to your biomechanical profile</li><li>Detailed performance report issued at the end of the camp</li><li>Access to HumanFab equipment (strength room, recovery)</li></ul>
       <p>Very limited places per session (4 to 6 players maximum).</p>`
@@ -183,12 +183,12 @@ const CAMPS = {
   },
   'summer-tour': {
     id: 'summer-tour',
-    fr: { name: 'Summer Tour', eyebrow: '30h / semaine', desc: 'Un stage pour progresser et repousser vos limites en compétition.', tags: ['28 juin – 18 juillet', 'UTR 7.0+', '€3 590'],
+    fr: { name: 'Summer Tour', eyebrow: '30h / semaine', desc: 'Un stage pour progresser et repousser vos limites en compétition.', tags: ['28 juin – 18 juillet', 'UTR 7.0+'],
       detail: `<p>Le Summer Tour est un stage compétitif unique en son genre : 3 semaines de formation intense combinant entraînement quotidien et participation à des tournois officiels.</p>
       <ul><li>30 heures d'entraînement par semaine</li><li>Participation à plusieurs tournois UTR (niveau 7.0+ requis)</li><li>Encadrement tactique et analyse de matchs</li><li>Hébergement et pension complète inclus</li><li>Transport inter-tournois assuré</li></ul>
       <p><strong>Dates :</strong> 28 juin – 18 juillet 2025. Places très limitées.</p>`
     },
-    en: { name: 'Summer Tour', eyebrow: '30h / week', desc: 'A camp to progress and push your limits in competition.', tags: ['28 Jun – 18 Jul', 'UTR 7.0+', '€3,590'],
+    en: { name: 'Summer Tour', eyebrow: '30h / week', desc: 'A camp to progress and push your limits in competition.', tags: ['28 Jun – 18 Jul', 'UTR 7.0+'],
       detail: `<p>The Summer Tour is a unique competitive camp: 3 weeks of intensive training combined with participation in official tournaments.</p>
       <ul><li>30 hours of training per week</li><li>Participation in multiple UTR tournaments (7.0+ rating required)</li><li>Tactical coaching and match analysis</li><li>Accommodation and full board included</li><li>Inter-tournament transport provided</li></ul>
       <p><strong>Dates:</strong> 28 June – 18 July 2025. Very limited places.</p>`
@@ -201,14 +201,14 @@ const CAMPS = {
 const ANNUAL = {
   'high-level': {
     id: 'high-level',
-    fr: { name: 'Programme Haut Niveau', eyebrow: '22h / semaine', desc: 'Formation tennis haute performance à temps plein pour joueurs visant le circuit professionnel et les compétitions nationales de haut rang.', tags: ['22h / semaine', 'À partir de €1 650/mois'] },
-    en: { name: 'High-Level Programme', eyebrow: '22h / week', desc: 'Full-time high-performance training for players targeting the professional tour and top national competition.', tags: ['22h / week', 'From €1,650/month'] },
+    fr: { name: 'Programme Haut Niveau', eyebrow: '22h / semaine', desc: 'Formation tennis haute performance à temps plein pour joueurs visant le circuit professionnel et les compétitions nationales de haut rang.', tags: ['22h / semaine'] },
+    en: { name: 'High-Level Programme', eyebrow: '22h / week', desc: 'Full-time high-performance training for players targeting the professional tour and top national competition.', tags: ['22h / week'] },
     priceFrom: 1650
   },
   'tennis-studies': {
     id: 'tennis-studies',
-    fr: { name: 'Tennis & Études', eyebrow: '13h / semaine', desc: 'Un programme équilibré combinant entraînement intensif avec un emploi du temps scolaire complet. Soutien académique Acadomia 8h–11h chaque jour.', tags: ['13h / semaine', 'À partir de €1 380/mois', 'Acadomia inclus'] },
-    en: { name: 'Tennis & Studies', eyebrow: '13h / week', desc: 'A balanced programme combining intensive training with a full academic schedule. Acadomia academic support 8:00–11:00 every day.', tags: ['13h / week', 'From €1,380/month', 'Acadomia included'] },
+    fr: { name: 'Tennis & Études', eyebrow: '13h / semaine', desc: 'Un programme équilibré combinant entraînement intensif avec un emploi du temps scolaire complet. Soutien académique Acadomia 8h–11h chaque jour.', tags: ['13h / semaine', 'Acadomia inclus'] },
+    en: { name: 'Tennis & Studies', eyebrow: '13h / week', desc: 'A balanced programme combining intensive training with a full academic schedule. Acadomia academic support 8:00–11:00 every day.', tags: ['13h / week', 'Acadomia included'] },
     priceFrom: 1380
   }
 };
