@@ -254,7 +254,12 @@ function setLang(l) {
   STATE.lang = l;
   document.documentElement.lang = l;
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === l));
-  applyLang();
+  // Re-render the current step so all tx() strings update
+  if (STATE.renderFn) {
+    STATE.renderFn();
+  } else {
+    applyLang();
+  }
 }
 
 function t(elOrStr, fr, en) {
@@ -301,7 +306,7 @@ function renderTemplate(id) {
 
 // ─── Entry ────────────────────────────────────────────────────
 function showEntry() {
-  STATE = { ...STATE, journey: null, step: 0, campId: null, campWeeks: 1, campStartDate: null, campSession: null, accomm: 'none', transfer: false, annualId: null, startMonth: null, duration: null, schoolLevel: null, tournaments: 0, annualAccomm: 'none', paymentMode: 'full' };
+  STATE = { ...STATE, journey: null, step: 0, renderFn: null, campId: null, campWeeks: 1, campStartDate: null, campSession: null, accomm: 'none', transfer: false, annualId: null, startMonth: null, duration: null, schoolLevel: null, tournaments: 0, annualAccomm: 'none', paymentMode: 'full' };
   renderTemplate('tpl-entry'); // renderTemplate always uses entry anim
 }
 
@@ -488,6 +493,7 @@ function attachInputListeners() {
 // ════════════════════════════════════
 
 function showCampStep1() {
+  STATE.renderFn = showCampStep1;
   STATE.step = 0;
   const steps = [tx('Stage', 'Camp'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   const cards = Object.values(CAMPS).map(c => {
@@ -511,9 +517,9 @@ function showCampStep1() {
           <div class="program-item-desc">${info.desc}</div>
           <div class="program-item-tags">${tags}</div>
           <div class="program-item-actions">
-            <button class="btn-detail" onclick="event.stopPropagation();showCampDetail('${c.id}')">
+            <button class="btn-detail" onclick="event.stopPropagation();toggleCampDetail('${c.id}')">
               <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              ${tx('En savoir plus', 'Learn more')}
+              <span id="detail-btn-label-${c.id}">${tx('En savoir plus', 'Learn more')}</span>
             </button>
           </div>
         </div>
@@ -521,6 +527,9 @@ function showCampStep1() {
           <div class="program-item-price-big">${priceLabel}</div>
           <div class="program-item-radio"></div>
         </div>
+      </div>
+      <div class="camp-detail-panel" id="camp-detail-${c.id}">
+        <div class="camp-detail-inner">${info.detail || info.desc}</div>
       </div>
     </div>`;
   }).join('');
@@ -554,6 +563,7 @@ function selectCamp(id) {
 
 function goToCampStep2() {
   if (!STATE.campId) return;
+  STATE.renderFn = goToCampStep2;
   STATE.step = 1;
   const steps = [tx('Stage', 'Camp'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   const c = CAMPS[STATE.campId];
@@ -627,6 +637,7 @@ function setWeeks(n) {
 }
 
 function goToCampStep3() {
+  STATE.renderFn = goToCampStep3;
   STATE.step = 2;
   const steps = [tx('Stage', 'Camp'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   const isSummer = STATE.campId === 'summer-tour';
@@ -697,6 +708,7 @@ function setAccomm(k) {
 }
 
 function goToCampStep4() {
+  STATE.renderFn = goToCampStep4;
   STATE.step = 3;
   const steps = [tx('Stage', 'Camp'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   const c = CAMPS[STATE.campId];
@@ -801,8 +813,9 @@ function validateCampStep4() {
   return true;
 }
 
-function goToCampStep5() {
-  if (!validateCampStep4()) return;
+function goToCampStep5(skipValidation) {
+  if (!skipValidation && !validateCampStep4()) return;
+  STATE.renderFn = () => goToCampStep5(true);
   STATE.step = 4;
   const total = getCartTotal();
   const deposit = Math.round(total * 0.3);
@@ -927,45 +940,22 @@ function showCampSuccess() {
   `);
 }
 
-// ── Camp detail modal ─────────────────────────────────────────
-function showCampDetail(campId) {
-  const c = CAMPS[campId];
-  if (!c) return;
-  const info = c[STATE.lang];
-  const existing = document.getElementById('tv-modal-overlay');
-  if (existing) existing.remove();
-
-  const overlay = document.createElement('div');
-  overlay.id = 'tv-modal-overlay';
-  overlay.className = 'tv-modal-overlay';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.innerHTML = `
-    <div class="tv-modal" id="tv-modal">
-      <button class="tv-modal-close" onclick="closeCampDetail()" aria-label="${tx('Fermer', 'Close')}">✕</button>
-      <div class="tv-modal-eyebrow">${info.eyebrow}</div>
-      <div class="tv-modal-title">${info.name}</div>
-      <div class="tv-modal-body">${info.detail || info.desc}</div>
-      <div class="tv-modal-cta">
-        <button class="btn-primary" onclick="closeCampDetail();selectCamp('${campId}');goToCampStep2();">
-          ${tx('Réserver ce stage', 'Book this camp')}
-        </button>
-      </div>
-    </div>
-  `;
-  // close on overlay click
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeCampDetail(); });
-  // close on Escape
-  overlay._keydown = e => { if (e.key === 'Escape') closeCampDetail(); };
-  document.addEventListener('keydown', overlay._keydown);
-  document.body.appendChild(overlay);
-}
-
-function closeCampDetail() {
-  const overlay = document.getElementById('tv-modal-overlay');
-  if (overlay) {
-    if (overlay._keydown) document.removeEventListener('keydown', overlay._keydown);
-    overlay.remove();
+// ── Camp detail inline expand ──────────────────────────────────
+function toggleCampDetail(campId) {
+  const panel = document.getElementById('camp-detail-' + campId);
+  const label = document.getElementById('detail-btn-label-' + campId);
+  if (!panel) return;
+  const isOpen = panel.classList.contains('open');
+  // Close all others first
+  document.querySelectorAll('.camp-detail-panel.open').forEach(p => {
+    p.classList.remove('open');
+    const id = p.id.replace('camp-detail-', '');
+    const lbl = document.getElementById('detail-btn-label-' + id);
+    if (lbl) lbl.textContent = tx('En savoir plus', 'Learn more');
+  });
+  if (!isOpen) {
+    panel.classList.add('open');
+    if (label) label.textContent = tx('Masquer', 'Hide');
   }
 }
 
@@ -974,6 +964,7 @@ function closeCampDetail() {
 // ════════════════════════════════════
 
 function showAnnualStep1() {
+  STATE.renderFn = showAnnualStep1;
   STATE.step = 0;
   const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
 
@@ -1033,6 +1024,7 @@ function selectAnnual(id) {
 
 function goToAnnualStep2() {
   if (!STATE.annualId) return;
+  STATE.renderFn = goToAnnualStep2;
   STATE.step = 1;
   const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
   const p = ANNUAL[STATE.annualId];
@@ -1094,6 +1086,7 @@ function getDurationPrice() {
 }
 
 function goToAnnualStep3() {
+  STATE.renderFn = goToAnnualStep3;
   STATE.step = 2;
   const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
   const isTE = STATE.annualId === 'tennis-studies';
@@ -1189,6 +1182,7 @@ function setAnnualAccomm(k) {
 }
 
 function goToAnnualStep4() {
+  STATE.renderFn = goToAnnualStep4;
   STATE.step = 3;
   const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
   const p = ANNUAL[STATE.annualId];
@@ -1279,6 +1273,7 @@ function submitApplication() {
 // ════════════════════════════════════
 
 function showTrialStep() {
+  STATE.renderFn = showTrialStep;
   const steps = [tx('Dates', 'Dates'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   render(`
     ${progressBar(steps, 0)}
@@ -1312,6 +1307,7 @@ function showTrialStep() {
 }
 
 function goToTrialStep2() {
+  STATE.renderFn = goToTrialStep2;
   const steps = [tx('Dates', 'Dates'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   render(`
     ${progressBar(steps, 1)}
@@ -1367,6 +1363,7 @@ function goToTrialStep2() {
 }
 
 function goToTrialPayment() {
+  STATE.renderFn = goToTrialPayment;
   const total = getCartTotal();
   const steps = [tx('Dates', 'Dates'), tx('Coordonnées', 'Details'), tx('Paiement', 'Payment')];
   render(`
