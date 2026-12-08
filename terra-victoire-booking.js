@@ -201,14 +201,14 @@ const CAMPS = {
 const ANNUAL = {
   'high-level': {
     id: 'high-level',
-    fr: { name: 'Programme Haut Niveau', eyebrow: '22h / semaine', desc: 'Formation tennis haute performance à temps plein pour joueurs visant le circuit professionnel et les compétitions nationales de haut rang.', tags: ['22h / semaine'] },
-    en: { name: 'High-Level Programme', eyebrow: '22h / week', desc: 'Full-time high-performance training for players targeting the professional tour and top national competition.', tags: ['22h / week'] },
+    fr: { name: 'Programme Haut Niveau', eyebrow: '22h / semaine', desc: 'Formation tennis haute performance à temps plein pour joueurs visant le circuit professionnel et les compétitions nationales de haut rang.', tags: [] },
+    en: { name: 'High-Level Programme', eyebrow: '22h / week', desc: 'Full-time high-performance training for players targeting the professional tour and top national competition.', tags: [] },
     priceFrom: 1650
   },
   'tennis-studies': {
     id: 'tennis-studies',
-    fr: { name: 'Tennis & Études', eyebrow: '13h / semaine', desc: 'Un programme équilibré combinant entraînement intensif avec un emploi du temps scolaire complet. Soutien académique Acadomia 8h–11h chaque jour.', tags: ['13h / semaine', 'Acadomia inclus'] },
-    en: { name: 'Tennis & Studies', eyebrow: '13h / week', desc: 'A balanced programme combining intensive training with a full academic schedule. Acadomia academic support 8:00–11:00 every day.', tags: ['13h / week', 'Acadomia included'] },
+    fr: { name: 'Tennis & Études', eyebrow: '13h / semaine', desc: 'Un programme équilibré combinant entraînement intensif avec un emploi du temps scolaire complet. Soutien académique Acadomia 8h–11h chaque jour.', tags: ['Acadomia inclus'] },
+    en: { name: 'Tennis & Studies', eyebrow: '13h / week', desc: 'A balanced programme combining intensive training with a full academic schedule. Acadomia academic support 8:00–11:00 every day.', tags: ['Acadomia included'] },
     priceFrom: 1380
   }
 };
@@ -338,7 +338,6 @@ function backBtn(fn) {
   </button>`;
 }
 
-function tomBanner() {
   return `<div class="tom-banner">
     <div class="tom-banner-text">
       <strong>${tx('Une question ? Contactez Tom.', 'Have a question? Contact Tom.')}</strong>
@@ -372,7 +371,14 @@ function cartPanelContent() {
       }
     }
   }
-  return `<div class="cart-title">${tx('Ma sélection', 'My selection')}</div>${content}`;
+  const tomBox = `<div class="cart-tom">
+    <div class="cart-tom-label">${tx('Une question ?', 'Have a question?')}</div>
+    <a href="${TOM_PHONE_HREF}" class="cart-tom-link">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      ${tx('Appelez Tom', 'Call Tom')} — ${TOM_PHONE}
+    </a>
+  </div>`;
+  return `<div class="cart-title">${tx('Ma sélection', 'My selection')}</div>${content}${tomBox}`;
 }
 
 function cartPanel() {
@@ -978,10 +984,6 @@ function showAnnualStep1() {
           <div class="program-item-name">${info.name}</div>
           <div class="program-item-desc">${info.desc}</div>
           <div class="program-item-tags">${tags}</div>
-          <div class="program-item-tom">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            <a href="${TOM_PHONE_HREF}">${tx('Une question ? Appelez Tom', 'Have a question? Call Tom')}: ${TOM_PHONE}</a>
-          </div>
         </div>
         <div class="program-item-right">
           <div class="program-item-price-big">${tx('À partir de','From')} <br>€${p.priceFrom.toLocaleString()} <span style="font-size:0.9rem;font-weight:300;color:var(--muted)">/mois</span></div>
@@ -996,7 +998,6 @@ function showAnnualStep1() {
     ${backBtn('showEntry()')}
     <div class="step-layout">
       <div class="step-content">
-        ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 1 sur 4', 'Step 1 of 4')}</div>
         <h2 class="step-heading">${tx('Choisissez votre programme.', 'Choose your programme.')}</h2>
         <p class="step-sub">${tx('Programmes annuels pour joueurs à temps plein.', 'Year-round programmes for full-time players.')}</p>
@@ -1048,7 +1049,6 @@ function goToAnnualStep2() {
     ${backBtn('showAnnualStep1()')}
     <div class="step-layout">
       <div class="step-content">
-        ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 2 sur 4', 'Step 2 of 4')}</div>
         <h2 class="step-heading">${tx('Date de début et durée.', 'Start date and duration.')}</h2>
         <p class="step-sub">${p[STATE.lang].name}</p>
@@ -1137,7 +1137,6 @@ function goToAnnualStep3() {
     ${backBtn('goToAnnualStep2()')}
     <div class="step-layout">
       <div class="step-content">
-        ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 3 sur 4', 'Step 3 of 4')}</div>
         <h2 class="step-heading">${tx('Options du programme.', 'Programme options.')}</h2>
         ${schoolSection}
@@ -1192,7 +1191,6 @@ function goToAnnualStep4() {
     ${backBtn('goToAnnualStep3()')}
     <div class="step-layout">
       <div class="step-content">
-        ${tomBanner()}
         <div class="step-eyebrow">${tx('Étape 4 sur 4', 'Step 4 of 4')}</div>
         <h2 class="step-heading">${tx('Votre candidature.', 'Your application.')}</h2>
         <p class="step-sub" style="margin-bottom:1.5rem;">${tx('Aucun paiement en ligne requis. Votre dossier sera étudié par notre équipe.', 'No online payment required. Your application will be reviewed by our team.')}</p>

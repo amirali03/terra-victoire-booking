@@ -358,7 +358,7 @@ a { color: inherit; }
   align-items: flex-end;
   justify-content: space-between;
   flex-shrink: 0;
-  width: 140px;
+  width: 180px;
   align-self: stretch;
 }
 .program-item-price-big {
@@ -1021,6 +1021,29 @@ textarea.field-input:focus { border-color: var(--dark); }
   margin-top: 6px;
   line-height: 1.5;
 }
+.cart-tom {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.cart-tom-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.cart-tom-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--dark);
+  text-decoration: none;
+}
+.cart-tom-link:hover { color: var(--teal); }
 
 /* ── Divider ─────────────────────────────────────────────── */
 .divider {
