@@ -1272,8 +1272,6 @@ textarea.field-input:focus { border-color: var(--dark); }
   .cart-panel { max-width: 100%; min-width: 0; position: static; }
   .btn-row { flex-direction: column-reverse; }
   .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-  .payment-opt-top { flex-wrap: wrap; }
-  .payment-opt-amount { width: 100%; margin-top: 8px; }
 }
 
 /* Shared result-screen badge (booking confirmed / application received) */
