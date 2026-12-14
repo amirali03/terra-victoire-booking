@@ -407,7 +407,7 @@ function getCartItems() {
           if (s) items.push({ label: tx('Session', 'Session'), value: s[STATE.lang] });
         }
       } else {
-        if (STATE.campWeeks) items.push({ label: tx('Durée', 'Duration'), value: `${STATE.campWeeks} ${tx('semaine(s)', 'week(s)')}` });
+        if (STATE.campWeeks) items.push({ label: tx('Durée', 'Duration'), value: `${STATE.campWeeks} ${tx(STATE.campWeeks===1?'semaine':'semaines', STATE.campWeeks===1?'week':'weeks')}` });
         if (STATE.campStartDate) items.push({ label: tx('Début', 'Start'), value: STATE.campStartDate });
       }
       const basePrice = STATE.campId === 'summer-tour' ? 3590 : STATE.campId === 'humanfab' ? 2700 : (CAMPS[STATE.campId].pricePerWeek * STATE.campWeeks);
@@ -884,7 +884,7 @@ function goToCampStep5(skipValidation) {
           <div class="review-items">
             <div class="review-item"><span class="review-item-label">${tx('Stage', 'Camp')}</span><span class="review-item-value">${info.name}</span></div>
             ${STATE.campId === 'summer-tour' ? `<div class="review-item"><span class="review-item-label">${tx('Dates', 'Dates')}</span><span class="review-item-value">28 juin – 18 juil. 2027</span></div>` : ''}
-            ${STATE.campId !== 'summer-tour' && STATE.campId !== 'humanfab' ? `<div class="review-item"><span class="review-item-label">${tx('Durée', 'Duration')}</span><span class="review-item-value">${STATE.campWeeks} ${tx('sem.','wk')}</span></div>` : ''}
+            ${STATE.campId !== 'summer-tour' && STATE.campId !== 'humanfab' ? `<div class="review-item"><span class="review-item-label">${tx('Durée', 'Duration')}</span><span class="review-item-value">${STATE.campWeeks} ${tx(STATE.campWeeks===1?'semaine':'semaines', STATE.campWeeks===1?'week':'weeks')}</span></div>` : ''}
             ${STATE.campStartDate ? `<div class="review-item"><span class="review-item-label">${tx('Début', 'Start')}</span><span class="review-item-value">${STATE.campStartDate}</span></div>` : ''}
             <div class="review-item"><span class="review-item-label">${tx('Hébergement', 'Accommodation')}</span><span class="review-item-value">${accommName}</span></div>
             ${STATE.transfer ? `<div class="review-item"><span class="review-item-label">${tx('Transport', 'Transfer')}</span><span class="review-item-value">€50</span></div>` : ''}

@@ -1366,3 +1366,12 @@ textarea.field-input:focus { border-color: var(--dark); }
   color: #991b1b;
   font-size: var(--fs-md);
 }
+
+/* ── Layout consistency fixes ─────────────────────────────── */
+/* Heading directly followed by content (no subtitle) keeps the same rhythm as with a subtitle */
+.step-heading + *:not(.step-sub) { margin-top: 24px; }
+/* Date field inside a form grid must not add its own bottom gap */
+.field .date-field-wrap { margin-bottom: 0; }
+/* Payment option: amount stays on the title row, even on phones */
+.payment-opt-top { flex-wrap: nowrap; align-items: center; }
+.payment-opt-info { min-width: 0; }
