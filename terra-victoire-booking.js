@@ -4,7 +4,7 @@
 
 const CONTACT_PHONE = '+33 6 12 34 56 78';
 const CONTACT_PHONE_HREF = 'tel:+33612345678';
-const MAKE_WEBHOOK = 'https://hook.us2.make.com/e9ngcqdln9qnstadvh5xctpk290vrl7r';
+const MAKE_WEBHOOK = 'https://hook.eu1.make.com/6xafqkht62wspddnucimsihmjo2pb261';
 
 // flatpickr base config — French locale when available
 function getFpBase(extra) {
