@@ -1286,6 +1286,11 @@ function goToAnnualStep4() {
 
 function submitApplication() {
   sendWebhookApplication();
+  showApplicationReceived();
+}
+
+function showApplicationReceived() {
+  STATE.renderFn = showApplicationReceived;
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const prog = STATE.annualId && ANNUAL[STATE.annualId] ? ANNUAL[STATE.annualId][STATE.lang].name : '';
   const accKey = STATE.annualAccomm;
@@ -1327,7 +1332,6 @@ function submitApplication() {
       </div>
     </div>
   `);
-  STATE.renderFn = null;
 }
 
 // ════════════════════════════════════
