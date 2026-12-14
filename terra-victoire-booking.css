@@ -1300,3 +1300,19 @@ textarea.field-input:focus { border-color: var(--dark); }
 .booking-wrap, .booking-inner, .tv-screen { max-width: 100%; overflow-x: clip; }
 .week-btn { flex: 1 1 76px; min-width: 76px; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
 .cart-contact-link { font-size: 0.8rem; }
+
+/* ── Flex rows wrap instead of overflowing (progress bar, circles, radios stay inline) ── */
+.step-layout, .info-row, .program-item-top, .program-item-price-row,
+.program-item-tom, .program-item-actions, .session-item, .accomm-card,
+.checkbox-item, .counter-wrap, .payment-opt-top, .tom-banner,
+.review-item, .review-total, .cart-item, .cart-total-row,
+.cart-contact-link, .btn-row, .success-detail-row, .result-badge {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.step-content { flex: 1 1 340px; }
+.program-item-info { flex: 1 1 260px; min-width: 0; }
+.accomm-card > :not(.accomm-card-radio) { flex: 1 1 140px; min-width: 0; }
+.checkbox-item > :not(input) { flex: 1 1 180px; min-width: 0; }
+.session-item > * { min-width: 0; }
+.success-detail-value, .review-item-value, .cart-item-value { text-align: right; margin-left: auto; }
