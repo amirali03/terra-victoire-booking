@@ -10,6 +10,8 @@
   --muted:    rgba(29,29,27,0.55);
   --border:   rgba(29,29,27,0.28);
   --red:      #c0392b;
+  --color-blue:  var(--teal);
+  --color-light: var(--muted);
   --serif:    'Cormorant', Georgia, serif;
   --sans:     'Nunito Sans', sans-serif;
 }
@@ -1255,3 +1257,40 @@ textarea.field-input:focus { border-color: var(--dark); }
 .result-badge-text { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--color-blue); font-weight:600; }
 .result-note { font-size:.8rem; color:var(--color-light); margin-bottom:.5rem; }
 .contact-link { display:inline-flex; align-items:center; gap:6px; }
+
+/* ── Responsive refinements (loaded last so they override) ─── */
+@media (max-width: 1024px) {
+  .step-layout { gap: 24px; }
+  .cart-panel { width: 230px; padding: 20px; }
+  .entry-cards { gap: 14px; }
+  .entry-card { padding: 24px 18px; }
+}
+@media (max-width: 900px) {
+  .entry-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .program-item { padding: 18px; }
+  .program-item-top { flex-direction: column; gap: 14px; }
+  .program-item-right { width: 100%; flex-direction: row; align-items: center; align-self: auto; }
+  .program-item-price-big { font-size: 1.6rem; }
+  .cart-panel { width: 100%; padding: 18px; margin-top: 1.5rem; }
+  .session-item, .accomm-card { padding: 14px; }
+  .success-detail-row { gap: 12px; }
+  .success-detail-value { max-width: 60%; word-break: break-word; }
+  .field-input, select.field-input, textarea.field-input { font-size: 16px; }
+  .success-wrap { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 480px) {
+  .progress-circle { width: 32px; height: 32px; font-size: 0.8rem; }
+  .progress-step { grid-template-columns: 32px 1fr; grid-template-rows: 32px auto; }
+  .progress-step:last-child { grid-template-columns: 32px; }
+  /* show only the current step label so labels never overlap */
+  .progress-step:not(.active) .progress-label { display: none; }
+  .entry-title, .step-heading { font-size: 1.9rem; }
+  .month-btn, .week-btn { padding: 10px 12px; }
+  .lang-bar { padding-top: 0.75rem; }
+  .flatpickr-calendar { max-width: 94vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
