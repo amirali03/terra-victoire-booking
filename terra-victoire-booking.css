@@ -138,8 +138,8 @@ a { color: inherit; }
 }
 .progress-step.active .progress-label { color: var(--dark); font-weight: 600; }
 /* Keep first/last labels inside the container (no clipping at the edges) */
-.progress-step:first-child .progress-label { left: 0; transform: none; text-align: left; }
-.progress-step:last-child .progress-label { left: auto; right: 0; transform: none; text-align: right; }
+.progress-step:first-child .progress-label { left: 0; transform: none; text-align: left; justify-self: start; }
+.progress-step:last-child .progress-label { left: auto; right: 0; transform: none; text-align: right; justify-self: end; }
 .progress-step.done   .progress-label { color: var(--muted); }
 /* Line — grid col 2, row 1, centered vertically */
 .progress-line {
@@ -535,6 +535,7 @@ a { color: inherit; }
 /* ── Week selector ───────────────────────────────────────── */
 .week-selector {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 1.5rem;
 }
@@ -1294,3 +1295,7 @@ textarea.field-input:focus { border-color: var(--dark); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Never let any step push the page wider than its container */
+.booking-wrap, .booking-inner, .tv-screen { max-width: 100%; overflow-x: clip; }
+.week-btn { min-width: 64px; }
