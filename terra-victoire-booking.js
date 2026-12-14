@@ -69,8 +69,8 @@ function buildPayload(eventType, extraData = {}) {
     camp_start_date: STATE.campStartDate || campFixedDates || null,
     trial_dates: STATE.journey === 'trial' ? (STATE.campStartDate || null) : null,
     camp_session: STATE.campSession || null,
-    accommodation: STATE.accomm !== 'none' ? STATE.accomm : null,
-    accommodation_name: STATE.accomm !== 'none' ? ACCOMMODATION[STATE.accomm]?.en : null,
+    accommodation: (STATE.journey === 'annual' ? STATE.annualAccomm : STATE.accomm) !== 'none' ? (STATE.journey === 'annual' ? STATE.annualAccomm : STATE.accomm) : null,
+    accommodation_name: (STATE.journey === 'annual' ? STATE.annualAccomm : STATE.accomm) !== 'none' ? ACCOMMODATION[STATE.journey === 'annual' ? STATE.annualAccomm : STATE.accomm]?.en : null,
     // Annual
     annual_id: STATE.annualId || null,
     annual_name: STATE.annualId ? ANNUAL[STATE.annualId]?.en?.name : null,
@@ -1286,25 +1286,48 @@ function goToAnnualStep4() {
 
 function submitApplication() {
   sendWebhookApplication();
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const prog = STATE.annualId && ANNUAL[STATE.annualId] ? ANNUAL[STATE.annualId][STATE.lang].name : '';
+  const accKey = STATE.annualAccomm;
+  const acc = accKey && accKey !== 'none' && ACCOMMODATION[accKey] ? ACCOMMODATION[accKey][STATE.lang] : '';
+  const dur = STATE.duration ? (STATE.duration === 'full' ? tx('Saison complète', 'Full season') : `${STATE.duration} ${tx('mois', 'months')}`) : '';
+  const est = typeof getDurationPrice === 'function' ? getDurationPrice() : '';
+  const row = (label, value) => value ? `<div class="success-detail-row"><span class="success-detail-label">${label}</span><span class="success-detail-value">${esc(value)}</span></div>` : '';
   render(`
-    <div class="app-success">
+    <div class="success-wrap">
       <div class="success-icon">
         <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
-        <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-        <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('CANDIDATURE REÇUE', 'APPLICATION RECEIVED')}</span>
-        <div style="width:40px;height:1px;background:var(--color-blue)"></div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
+          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
+          <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('CANDIDATURE REÇUE', 'APPLICATION RECEIVED')}</span>
+          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
+        </div>
       </div>
       <h2>${tx('Candidature envoyée.', 'Application submitted.')}</h2>
-      <p>${tx('Nous avons bien reçu votre demande. Notre équipe vous contactera dans les prochains jours pour discuter du programme et des étapes suivantes.', 'We have received your request. Our team will contact you in the coming days to discuss the programme and next steps.')}</p>
-      <p style="font-size:.8rem;color:var(--color-light);">${tx('La soumission de ce formulaire ne constitue pas une confirmation d\'inscription ni un engagement financier.', 'Submitting this form does not constitute confirmation of enrolment or a financial commitment.')}</p>
-      <a href="${CONTACT_PHONE_HREF}" class="success-tom" style="display:inline-flex;margin-top:1rem;">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
-      </a>
+      <p>${tx('Nous avons bien reçu votre demande. Un email de confirmation vous a été envoyé. Notre équipe vous contactera dans les prochains jours pour discuter du programme et des étapes suivantes.', 'We have received your request. A confirmation email has been sent to you. Our team will contact you in the coming days to discuss the program and next steps.')}</p>
+      <div class="success-detail">
+        ${row(tx('Programme', 'Program'), prog)}
+        ${row(tx('Joueur', 'Player'), STATE.playerName)}
+        ${row(tx('Début souhaité', 'Preferred start'), STATE.startMonth)}
+        ${row(tx('Durée', 'Duration'), dur)}
+        ${row(tx('Niveau scolaire', 'School level'), STATE.schoolLevel)}
+        ${STATE.tournaments > 0 ? row(tx('Tournois', 'Tournaments'), `${STATE.tournaments} × €75 = €${STATE.tournaments * 75}`) : ''}
+        ${row(tx('Hébergement', 'Accommodation'), acc)}
+        ${STATE.transfer ? row(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : ''}
+        ${row(tx('Estimation du programme', 'Program estimate'), est)}
+      </div>
+      <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx("Il s'agit d'une demande d'inscription : elle ne constitue ni une acceptation, ni un engagement financier. Le paiement et la facturation sont gérés par l'académie après acceptation.", 'This is an enrolment request: it is not an acceptance and does not commit you financially. Payment and invoicing are handled by the academy after acceptance.')}</p>
+      <div>
+        <a href="${CONTACT_PHONE_HREF}" class="success-tom">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
+        </a>
+      </div>
     </div>
   `);
+  STATE.renderFn = null;
 }
 
 // ════════════════════════════════════
