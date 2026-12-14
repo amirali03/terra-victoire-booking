@@ -6,7 +6,7 @@ const CONTACT_PHONE = '+33 6 12 34 56 78';
 const CONTACT_PHONE_HREF = 'tel:+33612345678';
 const MAKE_WEBHOOK = 'https://hook.eu1.make.com/6xafqkht62wspddnucimsihmjo2pb261';
 
-// flatpickr base config — French locale when available
+// flatpickr base config - French locale when available
 function getFpBase(extra) {
   const locale = (typeof flatpickr !== 'undefined' && flatpickr.l10ns && flatpickr.l10ns.fr) ? flatpickr.l10ns.fr : undefined;
   return { dateFormat: 'd/m/Y', disableMobile: true, locale, ...extra };
@@ -96,7 +96,7 @@ function buildPayload(eventType, extraData = {}) {
   };
 }
 
-// POST to Make — Make returns { "checkout_url": "..." } in body — then redirect
+// POST to Make - Make returns { "checkout_url": "..." } in body - then redirect
 async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
   if (btnEl) { btnEl.disabled = true; btnEl.textContent = tx('Redirection…', 'Redirecting…'); }
   try {
@@ -139,7 +139,7 @@ async function sendWebhookAndCheckout(eventType, extraData = {}, btnEl) {
   }
 }
 
-// Annual application — POST only, no redirect
+// Annual application - POST only, no redirect
 async function sendWebhookApplication() {
   try {
     const payload = buildPayload('application_submitted', { payment_step: 'none', requires_payment: false });
@@ -383,7 +383,7 @@ function cartPanelContent() {
     <div class="cart-contact-label">${tx('Une question ?', 'Have a question?')}</div>
     <a href="${CONTACT_PHONE_HREF}" class="cart-contact-link">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      ${tx('Contactez-nous', 'Contact us')} — ${CONTACT_PHONE}
+      ${tx('Contactez-nous', 'Contact us')}: <span class="nowrap">${CONTACT_PHONE}</span>
     </a>
   </div>`;
   return `<div class="cart-title">${tx('Ma sélection', 'My selection')}</div>${content}${tomBox}`;
@@ -503,7 +503,7 @@ function attachInputListeners() {
 }
 
 // ════════════════════════════════════
-// JOURNEY A — CAMPS
+// JOURNEY A - CAMPS
 // ════════════════════════════════════
 
 function showCampStep1() {
@@ -690,7 +690,7 @@ function goToCampStep3() {
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
-          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')} — €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
+          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')}: €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
         </label>
         <div class="transfer-extra${STATE.transfer?' visible':''}" id="transfer-extra">
           <div class="form-grid">
@@ -963,7 +963,7 @@ function toggleCampDetail(campId) {
 }
 
 // ════════════════════════════════════
-// JOURNEY B — ANNUAL PROGRAMMES
+// JOURNEY B - ANNUAL PROGRAMMES
 // ════════════════════════════════════
 
 function showAnnualStep1() {
@@ -1144,7 +1144,7 @@ function goToAnnualStep3() {
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
-          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')} — €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
+          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')}: €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
         </label>
         <div class="btn-row">
           <button class="btn-primary" onclick="goToAnnualStep4()">${tx('Continuer vers la candidature', 'Continue to application')}</button>
@@ -1273,7 +1273,7 @@ function showApplicationReceived() {
 }
 
 // ════════════════════════════════════
-// JOURNEY C — 2-DAY TRIAL
+// JOURNEY C - 2-DAY TRIAL
 // ════════════════════════════════════
 
 function showTrialStep() {
@@ -1300,7 +1300,7 @@ function showTrialStep() {
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
-          <span class="checkbox-label">${tx('Transfert aller-retour — €50', 'Return transfer — €50')}</span>
+          <span class="checkbox-label">${tx('Transfert aller-retour : €50', 'Return transfer: €50')}</span>
         </label>
         <div class="btn-row">
           <button class="btn-primary" onclick="goToTrialStep2()">${tx('Continuer', 'Continue')}</button>
@@ -1381,7 +1381,7 @@ function goToTrialPayment() {
         <div class="review-box">
           <div class="review-title">${tx('RÉCAPITULATIF', 'SUMMARY')}</div>
           <div class="review-items">
-            <div class="review-item"><span class="review-item-label">${tx('Essai', 'Trial')}</span><span class="review-item-value">2 ${tx('jours', 'days')} — €150</span></div>
+            <div class="review-item"><span class="review-item-label">${tx('Essai', 'Trial')}</span><span class="review-item-value">2 ${tx('jours', 'days')}, €150</span></div>
             ${STATE.campStartDate ? `<div class="review-item"><span class="review-item-label">${tx('Dates', 'Dates')}</span><span class="review-item-value">${STATE.campStartDate}</span></div>` : ''}
             ${STATE.transfer ? `<div class="review-item"><span class="review-item-label">${tx('Transport', 'Transfer')}</span><span class="review-item-value">€50</span></div>` : ''}
             <div class="review-divider"></div>
@@ -1399,7 +1399,7 @@ function goToTrialPayment() {
   `);
 }
 
-// showTrialSuccess removed — Stripe redirect is handled by Make (sendWebhookAndCheckout)
+// showTrialSuccess removed - Stripe redirect is handled by Make (sendWebhookAndCheckout)
 
 // ════════════════════════════════════
 // URL PARAM PRE-SELECTION
@@ -1447,7 +1447,7 @@ function detailRow(label, value) {
 }
 
 function contactLink() {
-  return `<a href="${CONTACT_PHONE_HREF}" class="contact-link">${PHONE_ICON} ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}</a>`;
+  return `<a href="${CONTACT_PHONE_HREF}" class="contact-link">${PHONE_ICON} ${tx('Contactez-nous', 'Contact us')}: <span class="nowrap">${CONTACT_PHONE}</span></a>`;
 }
 
 // One layout for every end screen: check icon, badge, title, intro, detail rows, note, contact

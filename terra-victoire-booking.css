@@ -1,4 +1,4 @@
-/* ─── Terra Victoire Booking — Complete self-contained stylesheet ─── */
+/* ─── Terra Victoire Booking - Complete self-contained stylesheet ─── */
 
 /* ── Tokens ──────────────────────────────────────────────── */
 :root {
@@ -58,7 +58,7 @@ input, select, textarea { font-family: inherit; color: inherit; }
 svg { display: block; }
 a { color: inherit; }
 
-/* ── Wrapper — no padding/max-width; Webflow handles container ── */
+/* ── Wrapper - no padding/max-width; Webflow handles container ── */
 .booking-wrap {
   width: 100%;
   background: var(--bg);
@@ -143,7 +143,7 @@ a { color: inherit; }
   border-color: var(--dark);
   color: #fff;
 }
-/* Label — centered under circle, overflows freely */
+/* Label - centered under circle, overflows freely */
 .progress-label {
   grid-column: 1;
   grid-row: 2;
@@ -165,7 +165,7 @@ a { color: inherit; }
 .progress-step:first-child .progress-label { left: 0; transform: none; text-align: left; justify-self: start; }
 .progress-step:last-child .progress-label { left: auto; right: 0; transform: none; text-align: right; justify-self: end; }
 .progress-step.done   .progress-label { color: var(--muted); }
-/* Line — grid col 2, row 1, centered vertically */
+/* Line - grid col 2, row 1, centered vertically */
 .progress-line {
   grid-column: 2;
   grid-row: 1;
@@ -179,7 +179,7 @@ a { color: inherit; }
 .progress-step.done   .progress-line { background: var(--dark); }
 .progress-step.active .progress-line { background: var(--dark); }
 
-/* ── No screen animations — progress bar transitions only ─── */
+/* ── No screen animations - progress bar transitions only ─── */
 .tv-screen { }
 .tv-step-content-anim { }
 .tv-entry-anim { }
@@ -380,7 +380,7 @@ a { color: inherit; }
   align-items: flex-start;
   gap: 24px;
 }
-/* Right column: big price top, radio bottom — fixed width so selection never shifts layout */
+/* Right column: big price top, radio bottom - fixed width so selection never shifts layout */
 .program-item-right {
   display: flex;
   flex-direction: column;
@@ -457,7 +457,7 @@ a { color: inherit; }
   font-size: var(--fs-xs);
   color: var(--teal);
 }
-/* Checkmark indicator — top-right corner */
+/* Checkmark indicator - top-right corner */
 .program-item-radio {
   width: 26px;
   height: 26px;
@@ -476,7 +476,7 @@ a { color: inherit; }
   border-color: var(--teal);
   transform: scale(1.05);
 }
-/* white checkmark — draws in via clip-path */
+/* white checkmark - draws in via clip-path */
 .program-item-radio::after {
   content: '';
   width: 12px;
@@ -1410,3 +1410,4 @@ textarea.field-input:focus { border-color: var(--dark); }
   .program-item-right { width: 100%; flex-direction: row; align-items: center; align-self: auto; }
   .program-item-price-big { text-align: left; }
 }
+.nowrap { white-space: nowrap; }
