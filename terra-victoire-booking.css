@@ -1024,12 +1024,12 @@ textarea.field-input:focus { border-color: var(--dark); }
   margin-top: 6px;
   line-height: 1.5;
 }
-.cart-tom {
+.cart-contact {
   margin-top: 20px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
-.cart-tom-label {
+.cart-contact-label {
   font-size: 0.65rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -1037,7 +1037,7 @@ textarea.field-input:focus { border-color: var(--dark); }
   color: var(--muted);
   margin-bottom: 8px;
 }
-.cart-tom-link {
+.cart-contact-link {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1046,7 +1046,7 @@ textarea.field-input:focus { border-color: var(--dark); }
   color: var(--dark);
   text-decoration: none;
 }
-.cart-tom-link:hover { color: var(--teal); }
+.cart-contact-link:hover { color: var(--teal); }
 
 /* ── Divider ─────────────────────────────────────────────── */
 .divider {
@@ -1177,7 +1177,7 @@ textarea.field-input:focus { border-color: var(--dark); }
   color: var(--dark);
   text-align: right;
 }
-.success-tom {
+.contact-link {
   font-size: 0.875rem;
   font-weight: 300;
   color: var(--muted);
@@ -1254,3 +1254,10 @@ textarea.field-input:focus { border-color: var(--dark); }
   .payment-opt-top { flex-wrap: wrap; }
   .payment-opt-amount { width: 100%; margin-top: 8px; }
 }
+
+/* Shared result-screen badge (booking confirmed / application received) */
+.result-badge { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:.75rem; }
+.result-badge-line { width:40px; height:1px; background:var(--color-blue); }
+.result-badge-text { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--color-blue); font-weight:600; }
+.result-note { font-size:.8rem; color:var(--color-light); margin-bottom:.5rem; }
+.contact-link { display:inline-flex; align-items:center; gap:6px; }

@@ -379,9 +379,9 @@ function cartPanelContent() {
       }
     }
   }
-  const tomBox = `<div class="cart-tom">
-    <div class="cart-tom-label">${tx('Une question ?', 'Have a question?')}</div>
-    <a href="${CONTACT_PHONE_HREF}" class="cart-tom-link">
+  const tomBox = `<div class="cart-contact">
+    <div class="cart-contact-label">${tx('Une question ?', 'Have a question?')}</div>
+    <a href="${CONTACT_PHONE_HREF}" class="cart-contact-link">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
       ${tx('Contactez-nous', 'Contact us')} — ${CONTACT_PHONE}
     </a>
@@ -943,50 +943,6 @@ function proceedToCheckout(btnEl) {
   sendWebhookAndCheckout('stripe_checkout', { payment_step: 'redirect_to_stripe' }, btnEl);
 }
 
-function showCampSuccess() {
-  // Success screen shown after Stripe redirect back (no second webhook — Make handles confirmation)
-  const total = getCartTotal();
-  const deposit = Math.round(total * 0.3);
-  const paid = STATE.paymentMode === 'deposit' ? deposit : total;
-  const remaining = STATE.paymentMode === 'deposit' ? (total - deposit) : 0;
-  const c = CAMPS[STATE.campId];
-  render(`
-    <div class="success-wrap">
-      <div class="success-icon">
-        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <div data-wf--title-tag--variant="base">
-        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
-          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-          <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('RÉSERVATION CONFIRMÉE', 'BOOKING CONFIRMED')}</span>
-          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-        </div>
-      </div>
-      <h2>${tx('Bienvenue à Terra Victoire.', 'Welcome to Terra Victoire.')}</h2>
-      <p>${tx('Votre réservation a été reçue et le paiement confirmé. Vous recevrez un email de confirmation dans les prochaines minutes.', 'Your booking has been received and payment confirmed. You will receive a confirmation email shortly.')}</p>
-      <div class="success-detail">
-        <div class="success-detail-row">
-          <span class="success-detail-label">${tx('Stage', 'Camp')}</span>
-          <span class="success-detail-value">${c[STATE.lang].name}</span>
-        </div>
-        ${STATE.campStartDate ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Date', 'Date')}</span><span class="success-detail-value">${STATE.campStartDate}</span></div>` : ''}
-        <div class="success-detail-row">
-          <span class="success-detail-label">${tx('Montant payé', 'Amount paid')}</span>
-          <span class="success-detail-value">€${paid.toLocaleString()}</span>
-        </div>
-        ${remaining > 0 ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Solde restant', 'Remaining balance')}</span><span class="success-detail-value">€${remaining.toLocaleString()} ${tx('(dû le premier jour)', '(due on first day)')}</span></div>` : ''}
-      </div>
-      <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')}</p>
-      <div>
-        <a href="${CONTACT_PHONE_HREF}" class="success-tom">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
-        </a>
-      </div>
-    </div>
-  `);
-}
-
 // ── Camp detail inline expand ──────────────────────────────────
 function toggleCampDetail(campId) {
   const panel = document.getElementById('camp-detail-' + campId);
@@ -1291,47 +1247,29 @@ function submitApplication() {
 
 function showApplicationReceived() {
   STATE.renderFn = showApplicationReceived;
-  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const prog = STATE.annualId && ANNUAL[STATE.annualId] ? ANNUAL[STATE.annualId][STATE.lang].name : '';
   const accKey = STATE.annualAccomm;
   const acc = accKey && accKey !== 'none' && ACCOMMODATION[accKey] ? ACCOMMODATION[accKey][STATE.lang] : '';
   const dur = STATE.duration ? (STATE.duration === 'full' ? tx('Saison complète', 'Full season') : `${STATE.duration} ${tx('mois', 'months')}`) : '';
   const est = typeof getDurationPrice === 'function' ? getDurationPrice() : '';
-  const row = (label, value) => value ? `<div class="success-detail-row"><span class="success-detail-label">${label}</span><span class="success-detail-value">${esc(value)}</span></div>` : '';
-  render(`
-    <div class="success-wrap">
-      <div class="success-icon">
-        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
-          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-          <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('CANDIDATURE REÇUE', 'APPLICATION RECEIVED')}</span>
-          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-        </div>
-      </div>
-      <h2>${tx('Candidature envoyée.', 'Application submitted.')}</h2>
-      <p>${tx('Nous avons bien reçu votre demande. Un email de confirmation vous a été envoyé. Notre équipe vous contactera dans les prochains jours pour discuter du programme et des étapes suivantes.', 'We have received your request. A confirmation email has been sent to you. Our team will contact you in the coming days to discuss the program and next steps.')}</p>
-      <div class="success-detail">
-        ${row(tx('Programme', 'Program'), prog)}
-        ${row(tx('Joueur', 'Player'), STATE.playerName)}
-        ${row(tx('Début souhaité', 'Preferred start'), STATE.startMonth)}
-        ${row(tx('Durée', 'Duration'), dur)}
-        ${row(tx('Niveau scolaire', 'School level'), STATE.schoolLevel)}
-        ${STATE.tournaments > 0 ? row(tx('Tournois', 'Tournaments'), `${STATE.tournaments} × €75 = €${STATE.tournaments * 75}`) : ''}
-        ${row(tx('Hébergement', 'Accommodation'), acc)}
-        ${STATE.transfer ? row(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : ''}
-        ${row(tx('Estimation du programme', 'Program estimate'), est)}
-      </div>
-      <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx("Il s'agit d'une demande d'inscription : elle ne constitue ni une acceptation, ni un engagement financier. Le paiement et la facturation sont gérés par l'académie après acceptation.", 'This is an enrolment request: it is not an acceptance and does not commit you financially. Payment and invoicing are handled by the academy after acceptance.')}</p>
-      <div>
-        <a href="${CONTACT_PHONE_HREF}" class="success-tom">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
-        </a>
-      </div>
-    </div>
-  `);
+
+  resultScreen({
+    badge: tx('CANDIDATURE REÇUE', 'APPLICATION RECEIVED'),
+    title: tx('Candidature envoyée.', 'Application submitted.'),
+    intro: tx('Nous avons bien reçu votre demande. Un email de confirmation vous a été envoyé. Notre équipe vous contactera dans les prochains jours pour discuter du programme et des étapes suivantes.', 'We have received your request. A confirmation email has been sent to you. Our team will contact you in the coming days to discuss the program and next steps.'),
+    rows: [
+      detailRow(tx('Programme', 'Program'), escHtml(prog)),
+      detailRow(tx('Joueur', 'Player'), escHtml(STATE.playerName)),
+      detailRow(tx('Début souhaité', 'Preferred start'), escHtml(STATE.startMonth)),
+      detailRow(tx('Durée', 'Duration'), escHtml(dur)),
+      detailRow(tx('Niveau scolaire', 'School level'), escHtml(STATE.schoolLevel)),
+      STATE.tournaments > 0 ? detailRow(tx('Tournois', 'Tournaments'), `${STATE.tournaments} × €75 = €${STATE.tournaments * 75}`) : '',
+      detailRow(tx('Hébergement', 'Accommodation'), escHtml(acc)),
+      STATE.transfer ? detailRow(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : '',
+      detailRow(tx('Estimation du programme', 'Program estimate'), escHtml(est))
+    ],
+    note: tx("Il s'agit d'une demande d'inscription : elle ne constitue ni une acceptation, ni un engagement financier. Le paiement et la facturation sont gérés par l'académie après acceptation.", 'This is an enrolment request: it is not an acceptance and does not commit you financially. Payment and invoicing are handled by the academy after acceptance.')
+  });
 }
 
 // ════════════════════════════════════
@@ -1497,10 +1435,39 @@ function handleUrlParams() {
   }
 }
 
+// ── Shared result-screen helpers (booking confirmed + application received) ──
+const PHONE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>';
+
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function detailRow(label, value) {
+  return value ? `<div class="success-detail-row"><span class="success-detail-label">${label}</span><span class="success-detail-value">${value}</span></div>` : '';
+}
+
+function contactLink() {
+  return `<a href="${CONTACT_PHONE_HREF}" class="contact-link">${PHONE_ICON} ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}</a>`;
+}
+
+// One layout for every end screen: check icon, badge, title, intro, detail rows, note, contact
+function resultScreen({ badge, title, intro, rows, note }) {
+  render(`
+    <div class="success-wrap">
+      <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="result-badge"><span class="result-badge-line"></span><span class="result-badge-text">${badge}</span><span class="result-badge-line"></span></div>
+      <h2>${title}</h2>
+      <p>${intro}</p>
+      <div class="success-detail">${rows.join('')}</div>
+      <p class="result-note">${note}</p>
+      <div>${contactLink()}</div>
+    </div>
+  `);
+}
+
 // ── Success screen reading from URL params (STATE is gone after Stripe redirect) ──
 // Make builds the Stripe success_url with: booking=success&journey&product&player&dates&acc&transfer&total&paid&remaining&lang
 function showSuccessFromUrl(params) {
-  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const g = k => (params.get(k) || '').trim();
   const num = k => { const n = parseFloat(g(k)); return isNaN(n) ? 0 : n; };
   const lang = g('lang');
@@ -1509,56 +1476,28 @@ function showSuccessFromUrl(params) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === STATE.lang));
   STATE.renderFn = () => showSuccessFromUrl(params);
 
-  const journey = g('journey') || 'camps';
-  const product = g('product');
-  const player = g('player');
-  const dates = g('dates');
-  const acc = g('acc');
-  const transfer = g('transfer') === 'true';
-  const total = num('total');
-  const paid = num('paid');
-  const remaining = num('remaining');
+  const isTrial = g('journey') === 'trial';
+  const total = num('total'), paid = num('paid'), remaining = num('remaining');
   const eur = n => '€' + n.toLocaleString();
-  const row = (label, value) => value ? `<div class="success-detail-row"><span class="success-detail-label">${label}</span><span class="success-detail-value">${value}</span></div>` : '';
-  const isTrial = journey === 'trial';
 
-  render(`
-    <div class="success-wrap">
-      <div class="success-icon">
-        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
-          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-          <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('RÉSERVATION CONFIRMÉE', 'BOOKING CONFIRMED')}</span>
-          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-        </div>
-      </div>
-      <h2>${isTrial ? tx('Essai réservé.', 'Trial booked.') : tx('Bienvenue à Terra Victoire.', 'Welcome to Terra Victoire.')}</h2>
-      <p>${tx('Votre paiement a bien été reçu. Un email de confirmation vous a été envoyé.', 'Your payment has been received. A confirmation email has been sent to you.')}</p>
-      <div class="success-detail">
-        ${row(tx('Réservation', 'Booking'), esc(product))}
-        ${row(tx('Joueur', 'Player'), esc(player))}
-        ${row(tx('Dates', 'Dates'), esc(dates))}
-        ${row(tx('Hébergement', 'Accommodation'), esc(acc))}
-        ${transfer ? row(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : ''}
-        ${total > 0 ? row(tx('Prix total', 'Total price'), eur(total)) : ''}
-        ${paid > 0 ? row(tx('Montant payé', 'Amount paid'), eur(paid)) : ''}
-        ${remaining > 0 ? row(tx('Solde restant', 'Remaining balance'), eur(remaining) + ' ' + tx('(dû le premier jour du stage)', '(due on the first day of the camp)')) : ''}
-      </div>
-      <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">
-        ${isTrial
-          ? tx("Si vous rejoignez un programme annuel, les €150 seront remboursés ou déduits.", 'If you join an annual program, the €150 will be refunded or deducted.')
-          : tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')}
-      </p>
-      <div>
-        <a href="${CONTACT_PHONE_HREF}" class="success-tom">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
-        </a>
-      </div>
-    </div>
-  `);
+  resultScreen({
+    badge: tx('RÉSERVATION CONFIRMÉE', 'BOOKING CONFIRMED'),
+    title: isTrial ? tx('Essai réservé.', 'Trial booked.') : tx('Bienvenue à Terra Victoire.', 'Welcome to Terra Victoire.'),
+    intro: tx('Votre paiement a bien été reçu. Un email de confirmation vous a été envoyé.', 'Your payment has been received. A confirmation email has been sent to you.'),
+    rows: [
+      detailRow(tx('Réservation', 'Booking'), escHtml(g('product'))),
+      detailRow(tx('Joueur', 'Player'), escHtml(g('player'))),
+      detailRow(tx('Dates', 'Dates'), escHtml(g('dates'))),
+      detailRow(tx('Hébergement', 'Accommodation'), escHtml(g('acc'))),
+      g('transfer') === 'true' ? detailRow(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : '',
+      total > 0 ? detailRow(tx('Prix total', 'Total price'), eur(total)) : '',
+      paid > 0 ? detailRow(tx('Montant payé', 'Amount paid'), eur(paid)) : '',
+      remaining > 0 ? detailRow(tx('Solde restant', 'Remaining balance'), eur(remaining) + ' ' + tx('(dû le premier jour du stage)', '(due on the first day of the camp)')) : ''
+    ],
+    note: isTrial
+      ? tx("Si vous rejoignez un programme annuel, les €150 seront remboursés ou déduits.", 'If you join an annual program, the €150 will be refunded or deducted.')
+      : tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')
+  });
 }
 
 // ─── Boot ─────────────────────────────────────────────────────
