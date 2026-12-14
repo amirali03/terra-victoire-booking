@@ -1399,3 +1399,14 @@ textarea.field-input:focus { border-color: var(--dark); }
 .success-wrap .step-heading { margin-bottom: 12px; }
 @media (max-width: 720px) { .date-field-wrap-narrow { max-width: none; } }
 .success-detail-row { flex-wrap: nowrap; }
+
+/* Tablet portrait and below: stack the cart under the content (content column was too narrow) */
+@media (max-width: 860px) {
+  .step-layout { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .step-content { flex: 0 0 auto; width: 100%; }
+  .cart-panel { width: 100%; max-width: 100%; min-width: 0; position: static; margin-top: 24px; }
+  .program-item-top { flex-direction: column; gap: 16px; }
+  .program-item-top > .program-item-info { flex: 0 0 auto; width: 100%; }
+  .program-item-right { width: 100%; flex-direction: row; align-items: center; align-self: auto; }
+  .program-item-price-big { text-align: left; }
+}
