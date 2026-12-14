@@ -1124,7 +1124,7 @@ function goToAnnualStep3() {
       <div class="accomm-card-radio"></div>
       <div class="accomm-card-info">
         <div class="accomm-card-name">${a[STATE.lang]}</div>
-        <div class="accomm-card-price">${a.tbc ? tx('À confirmer', 'TBC') : (k === 'none' ? tx('Sans hébergement', 'No accommodation') : `€${a.price}/${tx('semaine', 'week')}`)}</div>
+        <div class="accomm-card-price">${a.tbc ? tx('À confirmer', 'TBC') : (k === 'none' ? tx('Aucun supplément', 'No extra cost') : `€${a.price}/${tx('semaine', 'week')}`)}</div>
       </div>
     </div>`;
   }).join('');

@@ -1387,3 +1387,10 @@ textarea.field-input:focus { border-color: var(--dark); }
   .week-selector.duration-grid { grid-template-columns: repeat(3, 1fr); }
   .week-selector.duration-grid .week-btn:last-child { grid-column: span 2; }
 }
+
+/* Application submit box */
+.application-box { border: 1px solid var(--border); padding: 24px; margin-bottom: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.application-box h3 { font-family: var(--serif); font-size: var(--fs-xl); font-weight: 400; color: var(--dark); }
+.application-box p { font-size: var(--fs-md); font-weight: 300; color: var(--muted); line-height: 1.6; }
+.application-box .btn-primary { margin-top: 12px; }
+@media (max-width: 720px) { .application-box { padding: 16px; } .application-box .btn-primary { width: 100%; justify-content: center; } }
