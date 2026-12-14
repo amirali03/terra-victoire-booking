@@ -1140,12 +1140,6 @@ textarea.field-input:focus { border-color: var(--dark); }
   color: var(--dark);
 }
 .success-icon svg { width: 24px; height: 24px; }
-.app-success { /* annual success banner */
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  padding: 32px;
-  margin-bottom: 2rem;
-}
 .step-heading.large,
 .success-wrap .step-heading {
   font-size: 3rem;
