@@ -135,6 +135,9 @@ a { color: inherit; }
   transition: color 0.35s ease;
 }
 .progress-step.active .progress-label { color: var(--dark); font-weight: 600; }
+/* Keep first/last labels inside the container (no clipping at the edges) */
+.progress-step:first-child .progress-label { left: 0; transform: none; text-align: left; }
+.progress-step:last-child .progress-label { left: auto; right: 0; transform: none; text-align: right; }
 .progress-step.done   .progress-label { color: var(--muted); }
 /* Line — grid col 2, row 1, centered vertically */
 .progress-line {
