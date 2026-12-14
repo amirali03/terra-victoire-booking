@@ -25,6 +25,14 @@ function buildPayload(eventType, extraData = {}) {
   else if (STATE.journey === 'camps' && STATE.campId) productName = 'Terra Victoire - ' + (CAMPS[STATE.campId]?.en?.name || 'Camp');
   else if (STATE.journey === 'annual' && STATE.annualId) productName = 'Terra Victoire - ' + (ANNUAL[STATE.annualId]?.en?.name || 'Annual program');
   else productName = 'Terra Victoire booking';
+  // Fixed-date camps: send a readable label instead of the internal session id
+  let campFixedDates = null;
+  if (STATE.journey === 'camps' && STATE.campId === 'humanfab' && STATE.campSession) {
+    const sess = (CAMPS.humanfab.sessions || []).find(x => x.id === STATE.campSession);
+    if (sess) campFixedDates = sess.en;
+  } else if (STATE.journey === 'camps' && STATE.campId === 'summer-tour') {
+    campFixedDates = 'June 28 - July 18 2027';
+  }
   const productDescription = [STATE.playerName, STATE.campStartDate || STATE.startMonth].filter(Boolean).join(' - ');
 
   // success_url_params is passed to Make so it can append them to the Stripe success_url.
@@ -58,7 +66,7 @@ function buildPayload(eventType, extraData = {}) {
     camp_id: STATE.campId || null,
     camp_name: STATE.campId ? CAMPS[STATE.campId]?.en?.name : null,
     camp_weeks: STATE.campWeeks || null,
-    camp_start_date: STATE.campStartDate || null,
+    camp_start_date: STATE.campStartDate || campFixedDates || null,
     trial_dates: STATE.journey === 'trial' ? (STATE.campStartDate || null) : null,
     camp_session: STATE.campSession || null,
     accommodation: STATE.accomm !== 'none' ? STATE.accomm : null,
