@@ -1512,7 +1512,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function notifyHeight() {
     clearTimeout(_resizeTimer);
     _resizeTimer = setTimeout(() => {
-      const h = document.documentElement.scrollHeight;
+      // Measure the content itself: documentElement.scrollHeight never drops below the iframe's
+      // current height, so the iframe could grow but never shrink (tall blank space on phones).
+      let h = Math.ceil(document.body.getBoundingClientRect().height);
+      // keep an open date picker visible even though it floats over the content
+      document.querySelectorAll('.flatpickr-calendar.open').forEach(c => {
+        h = Math.max(h, Math.ceil(c.getBoundingClientRect().bottom + window.scrollY) + 16);
+      });
       if (h !== _lastH) { _lastH = h; window.parent.postMessage({ type: 'tv-resize', height: h }, '*'); }
     }, 80);
   }
@@ -1520,4 +1526,8 @@ document.addEventListener('DOMContentLoaded', () => {
   notifyHeight();
   const ro = new ResizeObserver(notifyHeight);
   ro.observe(document.body);
+  window.addEventListener('resize', notifyHeight);
+  window.addEventListener('load', notifyHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(notifyHeight);
+  document.addEventListener('click', () => setTimeout(notifyHeight, 120));
 });
