@@ -1316,3 +1316,12 @@ textarea.field-input:focus { border-color: var(--dark); }
 .checkbox-item > :not(input) { flex: 1 1 180px; min-width: 0; }
 .session-item > * { min-width: 0; }
 .success-detail-value, .review-item-value, .cart-item-value { text-align: right; margin-left: auto; }
+
+/* Phone: stacked layout must stretch (wrap + column + flex-start had shrunk the content) */
+@media (max-width: 720px) {
+  .step-layout { flex-wrap: nowrap; align-items: stretch; }
+  .step-content { flex: 0 0 auto; width: 100%; }
+}
+/* Icon stays beside its text */
+.cart-contact-link, .contact-link { flex-wrap: nowrap; }
+.cart-contact-link svg, .contact-link svg { flex-shrink: 0; }
