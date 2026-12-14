@@ -1153,7 +1153,7 @@ textarea.field-input:focus { border-color: var(--dark); }
 
 /* ── Success screen ──────────────────────────────────────── */
 .success-wrap {
-  padding: 64px 0;
+  padding: 48px 0;
   text-align: center;
 }
 .success-icon {
@@ -1167,7 +1167,7 @@ textarea.field-input:focus { border-color: var(--dark); }
   margin: 0 auto 32px;
   color: var(--dark);
 }
-.success-icon svg { width: 24px; height: 24px; }
+.success-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .step-heading.large,
 .success-wrap .step-heading {
   font-size: var(--fs-h1);
@@ -1394,3 +1394,7 @@ textarea.field-input:focus { border-color: var(--dark); }
 .application-box p { font-size: var(--fs-md); font-weight: 300; color: var(--muted); line-height: 1.6; }
 .application-box .btn-primary { margin-top: 12px; }
 @media (max-width: 720px) { .application-box { padding: 16px; } .application-box .btn-primary { width: 100%; justify-content: center; } }
+
+.result-intro { max-width: 520px; margin-left: auto; margin-right: auto; }
+.success-wrap .step-heading { margin-bottom: 12px; }
+@media (max-width: 720px) { .date-field-wrap-narrow { max-width: none; } }

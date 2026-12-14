@@ -1456,8 +1456,8 @@ function resultScreen({ badge, title, intro, rows, note }) {
     <div class="success-wrap">
       <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <div class="result-badge"><span class="result-badge-line"></span><span class="result-badge-text">${badge}</span><span class="result-badge-line"></span></div>
-      <h2>${title}</h2>
-      <p>${intro}</p>
+      <h2 class="step-heading">${title}</h2>
+      <p class="step-sub result-intro">${intro}</p>
       <div class="success-detail">${rows.join('')}</div>
       <p class="result-note">${note}</p>
       <div>${contactLink()}</div>
