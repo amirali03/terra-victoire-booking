@@ -1313,7 +1313,7 @@ textarea.field-input:focus { border-color: var(--dark); }
 .step-content { flex: 1 1 340px; }
 .program-item-info { flex: 1 1 260px; min-width: 0; }
 .accomm-card > :not(.accomm-card-radio) { flex: 1 1 140px; min-width: 0; }
-.checkbox-item > :not(input) { flex: 1 1 180px; min-width: 0; }
+.checkbox-item > .checkbox-label { flex: 1 1 180px; min-width: 0; }
 .session-item > * { min-width: 0; }
 .success-detail-value, .review-item-value, .cart-item-value { text-align: right; margin-left: auto; }
 
