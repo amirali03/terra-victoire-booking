@@ -815,7 +815,40 @@ function isUnder18(dobStr) {
   return age < 18;
 }
 
+function getAgeFromDob(dobStr) {
+  if (!dobStr) return null;
+  const parts = dobStr.split('/');
+  if (parts.length !== 3) return null;
+  const dob = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
+  if (isNaN(dob)) return null;
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  return age;
+}
+
+// Age eligibility for the selected camp (minAge / maxAge from CAMPS)
+function checkCampEligibility() {
+  const c = CAMPS[STATE.campId];
+  const dobInp = document.getElementById('inp-dob');
+  const age = getAgeFromDob(dobInp ? dobInp.value : STATE.playerDob);
+  if (!c || age === null) return true;
+  const tooYoung = c.minAge && age < c.minAge;
+  const tooOld = c.maxAge && c.maxAge < 99 && age > c.maxAge;
+  if (tooYoung || tooOld) {
+    const name = c[STATE.lang].name;
+    alert(tx(
+      `Ce stage (${name}) n'est pas ouvert à ce joueur (âge requis : ${c.minAge || 0} à ${c.maxAge && c.maxAge < 99 ? c.maxAge : '+'} ans). Veuillez choisir un autre stage ou nous contacter.`,
+      `This camp (${name}) is not available for this player (required age: ${c.minAge || 0} to ${c.maxAge && c.maxAge < 99 ? c.maxAge : 'any'}). Please choose another camp or contact us.`
+    ));
+    return false;
+  }
+  return true;
+}
+
 function validateCampStep4() {
+  if (!checkCampEligibility()) return false;
   const name = document.getElementById('inp-player-name');
   const email = document.getElementById('inp-email');
   const terms1 = document.getElementById('chk-terms1');
