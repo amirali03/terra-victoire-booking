@@ -400,7 +400,7 @@ function getCartItems() {
       const c = CAMPS[STATE.campId];
       items.push({ label: tx('Stage', 'Camp'), value: c[STATE.lang].name });
       if (STATE.campId === 'summer-tour') {
-        items.push({ label: tx('Dates', 'Dates'), value: '28 juin – 18 juil.' });
+        items.push({ label: tx('Dates', 'Dates'), value: tx('28 juin – 18 juil.', '28 Jun – 18 Jul') });
       } else if (STATE.campId === 'humanfab') {
         if (STATE.campSession) {
           const s = c.sessions.find(x => x.id === STATE.campSession);
@@ -411,7 +411,7 @@ function getCartItems() {
         if (STATE.campStartDate) items.push({ label: tx('Début', 'Start'), value: STATE.campStartDate });
       }
       const basePrice = STATE.campId === 'summer-tour' ? 3590 : STATE.campId === 'humanfab' ? 2700 : (CAMPS[STATE.campId].pricePerWeek * STATE.campWeeks);
-      if (basePrice) items.push({ label: tx('Stage', 'Camp'), value: `€${basePrice.toLocaleString()}` });
+      if (basePrice) items.push({ label: tx('Tarif', 'Price'), value: `€${basePrice.toLocaleString()}` });
     }
     if (STATE.accomm && STATE.accomm !== 'none') {
       const a = ACCOMMODATION[STATE.accomm];
