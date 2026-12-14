@@ -1471,88 +1471,67 @@ function handleUrlParams() {
 }
 
 // ── Success screen reading from URL params (STATE is gone after Stripe redirect) ──
+// Make builds the Stripe success_url with: booking=success&journey&product&player&dates&acc&transfer&total&paid&remaining&lang
 function showSuccessFromUrl(params) {
-  const journey = params.get('journey') || 'camps';
-  const campId = params.get('camp_id');
-  const paid = parseInt(params.get('paid') || '0', 10);
-  const remaining = parseInt(params.get('remaining') || '0', 10);
-  const playerName = decodeURIComponent(params.get('player') || '');
-  const startDate = decodeURIComponent(params.get('start') || '');
-  const payMode = params.get('payment_mode') || 'full';
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const g = k => (params.get(k) || '').trim();
+  const num = k => { const n = parseFloat(g(k)); return isNaN(n) ? 0 : n; };
+  const lang = g('lang');
+  if (lang === 'fr' || lang === 'en') STATE.lang = lang;
+  document.documentElement.lang = STATE.lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === STATE.lang));
+  STATE.renderFn = () => showSuccessFromUrl(params);
 
-  if (journey === 'camps' && campId && CAMPS[campId]) {
-    // restore minimal STATE so lang works
-    STATE.journey = 'camps';
-    STATE.campId = campId;
-    STATE.paymentMode = payMode;
-    const c = CAMPS[campId];
-    render(`
-      <div class="success-wrap">
-        <div class="success-icon">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
-            <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-            <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('RÉSERVATION CONFIRMÉE', 'BOOKING CONFIRMED')}</span>
-            <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-          </div>
-        </div>
-        <h2>${tx('Bienvenue à Terra Victoire.', 'Welcome to Terra Victoire.')}</h2>
-        <p>${tx('Votre réservation a été reçue et le paiement confirmé. Vous recevrez un email de confirmation dans les prochaines minutes.', 'Your booking has been received and payment confirmed. You will receive a confirmation email shortly.')}</p>
-        <div class="success-detail">
-          <div class="success-detail-row">
-            <span class="success-detail-label">${tx('Stage', 'Camp')}</span>
-            <span class="success-detail-value">${c[STATE.lang].name}</span>
-          </div>
-          ${playerName ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Joueur', 'Player')}</span><span class="success-detail-value">${playerName}</span></div>` : ''}
-          ${startDate ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Date', 'Date')}</span><span class="success-detail-value">${startDate}</span></div>` : ''}
-          ${paid > 0 ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Montant payé', 'Amount paid')}</span><span class="success-detail-value">€${paid.toLocaleString()}</span></div>` : ''}
-          ${remaining > 0 ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Solde restant', 'Remaining balance')}</span><span class="success-detail-value">€${remaining.toLocaleString()} ${tx('(dû le premier jour)', '(due on first day)')}</span></div>` : ''}
-        </div>
-        <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')}</p>
-        <div>
-          <a href="${CONTACT_PHONE_HREF}" class="success-tom">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
-          </a>
+  const journey = g('journey') || 'camps';
+  const product = g('product');
+  const player = g('player');
+  const dates = g('dates');
+  const acc = g('acc');
+  const transfer = g('transfer') === 'true';
+  const total = num('total');
+  const paid = num('paid');
+  const remaining = num('remaining');
+  const eur = n => '€' + n.toLocaleString();
+  const row = (label, value) => value ? `<div class="success-detail-row"><span class="success-detail-label">${label}</span><span class="success-detail-value">${value}</span></div>` : '';
+  const isTrial = journey === 'trial';
+
+  render(`
+    <div class="success-wrap">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
+          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
+          <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('RÉSERVATION CONFIRMÉE', 'BOOKING CONFIRMED')}</span>
+          <div style="width:40px;height:1px;background:var(--color-blue)"></div>
         </div>
       </div>
-    `);
-  } else if (journey === 'trial') {
-    STATE.journey = 'trial';
-    render(`
-      <div class="success-wrap">
-        <div class="success-icon">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:.75rem;">
-            <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-            <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-blue);font-weight:600;">${tx('RÉSERVATION CONFIRMÉE', 'BOOKING CONFIRMED')}</span>
-            <div style="width:40px;height:1px;background:var(--color-blue)"></div>
-          </div>
-        </div>
-        <h2>${tx('Essai réservé.', 'Trial booked.')}</h2>
-        <p>${tx('Votre essai de 2 jours a été réservé et le paiement confirmé. Vous recevrez un email de confirmation dans les prochaines minutes.', 'Your 2-day trial has been booked and payment confirmed. You will receive a confirmation email shortly.')}</p>
-        <div class="success-detail">
-          ${playerName ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Joueur', 'Player')}</span><span class="success-detail-value">${playerName}</span></div>` : ''}
-          ${startDate ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Dates', 'Dates')}</span><span class="success-detail-value">${startDate}</span></div>` : ''}
-          ${paid > 0 ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Montant payé', 'Amount paid')}</span><span class="success-detail-value">€${paid.toLocaleString()}</span></div>` : ''}
-        </div>
-        <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx("Si vous souhaitez rejoindre un programme annuel, les €150 seront remboursés ou déduits.", 'If you join an annual program, the €150 will be refunded or deducted.')}</p>
-        <div>
-          <a href="${CONTACT_PHONE_HREF}" class="success-tom">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
-          </a>
-        </div>
+      <h2>${isTrial ? tx('Essai réservé.', 'Trial booked.') : tx('Bienvenue à Terra Victoire.', 'Welcome to Terra Victoire.')}</h2>
+      <p>${tx('Votre paiement a bien été reçu. Un email de confirmation vous a été envoyé.', 'Your payment has been received. A confirmation email has been sent to you.')}</p>
+      <div class="success-detail">
+        ${row(tx('Réservation', 'Booking'), esc(product))}
+        ${row(tx('Joueur', 'Player'), esc(player))}
+        ${row(tx('Dates', 'Dates'), esc(dates))}
+        ${row(tx('Hébergement', 'Accommodation'), esc(acc))}
+        ${transfer ? row(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : ''}
+        ${total > 0 ? row(tx('Prix total', 'Total price'), eur(total)) : ''}
+        ${paid > 0 ? row(tx('Montant payé', 'Amount paid'), eur(paid)) : ''}
+        ${remaining > 0 ? row(tx('Solde restant', 'Remaining balance'), eur(remaining) + ' ' + tx('(dû le premier jour du stage)', '(due on the first day of the camp)')) : ''}
       </div>
-    `);
-  } else {
-    // unknown / fallback
-    showEntry();
-  }
+      <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">
+        ${isTrial
+          ? tx("Si vous rejoignez un programme annuel, les €150 seront remboursés ou déduits.", 'If you join an annual program, the €150 will be refunded or deducted.')
+          : tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')}
+      </p>
+      <div>
+        <a href="${CONTACT_PHONE_HREF}" class="success-tom">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
+        </a>
+      </div>
+    </div>
+  `);
 }
 
 // ─── Boot ─────────────────────────────────────────────────────
