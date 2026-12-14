@@ -1140,6 +1140,7 @@ textarea.field-input:focus { border-color: var(--dark); }
   transition: background 0.2s;
   white-space: nowrap;
 }
+.btn-secondary svg { flex-shrink: 0; }
 .btn-secondary:hover { background: rgba(29,29,27,0.05); }
 @keyframes spin { to { transform: rotate(360deg); } }
 

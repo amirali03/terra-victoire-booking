@@ -919,11 +919,11 @@ function goToCampStep5(skipValidation) {
         </div>
 
         <div class="btn-row mt-5">
-          <button id="camp-pay-btn" class="btn-primary" onclick="proceedToCheckout(this)">${tx('Payer avec Stripe', 'Pay with Stripe')}</button>
-          <button class="select-btn" onclick="goToCampStep2()">
+          <button class="btn-secondary" onclick="goToCampStep2()">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             ${tx('Modifier ma sélection', 'Edit my selection')}
           </button>
+          <button id="camp-pay-btn" class="btn-primary" onclick="proceedToCheckout(this)">${tx('Payer avec Stripe', 'Pay with Stripe')}</button>
         </div>
         <div id="checkout-error" class="form-error-box mt-3"></div>
         <p class="hint hint-xs mt-3">${tx('Paiement sécurisé via Stripe. Vous serez redirigé vers la page de paiement.', 'Secure payment via Stripe. You will be redirected to the payment page.')}</p>
