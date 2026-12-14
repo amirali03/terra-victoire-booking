@@ -983,7 +983,7 @@ function showAnnualStep1() {
           <div class="program-item-tags">${tags}</div>
         </div>
         <div class="program-item-right">
-          <div class="program-item-price-big">${tx('À partir de','From')} <br>€${p.priceFrom.toLocaleString()} <span class="muted-note">/mois</span></div>
+          <div class="program-item-price-big"><span class="price-from">${tx('À partir de','From')}</span>€${p.priceFrom.toLocaleString()} <span class="muted-note">${tx('/mois','/month')}</span></div>
           <div class="program-item-radio"></div>
         </div>
       </div>

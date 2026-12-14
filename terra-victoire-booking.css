@@ -1373,3 +1373,5 @@ textarea.field-input:focus { border-color: var(--dark); }
 /* Payment option: amount stays on the title row, even on phones */
 .payment-opt-top { flex-wrap: nowrap; align-items: center; }
 .payment-opt-info { min-width: 0; }
+.price-from { display: block; font-family: var(--sans); font-size: var(--fs-2xs); font-weight: 400; letter-spacing: var(--ls-ui); text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+@media (max-width: 720px) { .program-item-price-big { text-align: left; } }
