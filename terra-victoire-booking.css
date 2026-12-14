@@ -1298,7 +1298,7 @@ textarea.field-input:focus { border-color: var(--dark); }
 
 /* Never let any step push the page wider than its container */
 .booking-wrap, .booking-inner, .tv-screen { max-width: 100%; overflow-x: clip; }
-.week-btn { flex: 1 1 76px; min-width: 76px; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+.week-btn { flex: 1 0 auto; min-width: 76px; white-space: nowrap; padding-left: 14px; padding-right: 14px; }
 .cart-contact-link { font-size: 0.8rem; }
 
 /* ── Flex rows wrap instead of overflowing (progress bar, circles, radios stay inline) ── */
