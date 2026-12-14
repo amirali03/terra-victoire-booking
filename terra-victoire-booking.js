@@ -2,8 +2,8 @@
 // TERRA VICTOIRE BOOKING ENGINE
 // ═══════════════════════════════════════════════════
 
-const TOM_PHONE = '+33 6 12 34 56 78';
-const TOM_PHONE_HREF = 'tel:+33612345678';
+const CONTACT_PHONE = '+33 6 12 34 56 78';
+const CONTACT_PHONE_HREF = 'tel:+33612345678';
 const MAKE_WEBHOOK = 'https://hook.us2.make.com/e9ngcqdln9qnstadvh5xctpk290vrl7r';
 
 // flatpickr base config — French locale when available
@@ -18,6 +18,14 @@ function buildPayload(eventType, extraData = {}) {
   const deposit = Math.round(total * 0.3);
   const paid = STATE.paymentMode === 'deposit' ? deposit : total;
   const remaining = STATE.paymentMode === 'deposit' ? (total - deposit) : 0;
+
+  // Always-filled product label for Stripe (Make: map to line_items[0][price_data][product_data][name])
+  let productName = '';
+  if (STATE.journey === 'trial') productName = 'Terra Victoire - 2-day trial';
+  else if (STATE.journey === 'camps' && STATE.campId) productName = 'Terra Victoire - ' + (CAMPS[STATE.campId]?.en?.name || 'Camp');
+  else if (STATE.journey === 'annual' && STATE.annualId) productName = 'Terra Victoire - ' + (ANNUAL[STATE.annualId]?.en?.name || 'Annual program');
+  else productName = 'Terra Victoire booking';
+  const productDescription = [STATE.playerName, STATE.campStartDate || STATE.startMonth].filter(Boolean).join(' - ');
 
   // success_url_params is passed to Make so it can append them to the Stripe success_url.
   // After Stripe redirects back, the page detects ?booking=success and reads these params.
@@ -34,6 +42,9 @@ function buildPayload(eventType, extraData = {}) {
 
   return {
     event: eventType,
+    currency: 'eur',
+    product_name: productName,
+    product_description: productDescription,
     timestamp: new Date().toISOString(),
     language: STATE.lang,
     journey: STATE.journey,
@@ -48,6 +59,7 @@ function buildPayload(eventType, extraData = {}) {
     camp_name: STATE.campId ? CAMPS[STATE.campId]?.en?.name : null,
     camp_weeks: STATE.campWeeks || null,
     camp_start_date: STATE.campStartDate || null,
+    trial_dates: STATE.journey === 'trial' ? (STATE.campStartDate || null) : null,
     camp_session: STATE.campSession || null,
     accommodation: STATE.accomm !== 'none' ? STATE.accomm : null,
     accommodation_name: STATE.accomm !== 'none' ? ACCOMMODATION[STATE.accomm]?.en : null,
@@ -137,12 +149,12 @@ async function sendWebhookApplication() {
 const CAMPS = {
   'elite-20': {
     id: 'elite-20',
-    fr: { name: 'Élite Performance', eyebrow: '20h / semaine', desc: 'Un stage haute intensité conçu pour comprimer des mois de progression en semaines concentrées de travail technique, physique et mental.', tags: ['Âges 10–15'],
+    fr: { name: 'Élite Performance', eyebrow: '20h / semaine', desc: 'Un programme d\'entraînement structuré combinant développement technique, tactique et physique pour aider les joueurs à renforcer leurs bases, gagner en régularité et franchir un cap.', tags: ['Âges 10–15'],
       detail: `<p>Le stage Élite Performance 20h est conçu pour les jeunes joueurs (10–15 ans) souhaitant progresser rapidement dans un environnement structuré et exigeant.</p>
       <ul><li><strong>20 heures</strong> d'entraînement par semaine</li><li>Travail technique, physique et mental quotidien</li><li>Suivi individuel par nos entraîneurs certifiés</li><li>Groupes de 4 à 6 joueurs de niveau homogène</li><li>Repas du midi inclus</li></ul>
       <p>Durée flexible : 1, 2 ou 3 semaines. Les lundis uniquement.</p>`
     },
-    en: { name: 'Élite Performance', eyebrow: '20h / week', desc: 'A high-intensity camp designed to compress months of progress into concentrated weeks of technical, physical and mental work.', tags: ['Ages 10–15'],
+    en: { name: 'Élite Performance', eyebrow: '20h / week', desc: 'A structured tennis training program combining technical, tactical and physical development to help players strengthen their foundations, build consistency and take their game further.', tags: ['Ages 10–15'],
       detail: `<p>The Élite Performance 20h camp is designed for young players (10–15) who want to progress rapidly in a structured, demanding environment.</p>
       <ul><li><strong>20 hours</strong> of training per week</li><li>Daily technical, physical and mental work</li><li>Individual follow-up by certified coaches</li><li>Groups of 4 to 6 players of homogeneous level</li><li>Lunch included</li></ul>
       <p>Flexible duration: 1, 2 or 3 weeks. Mondays only.</p>`
@@ -151,12 +163,12 @@ const CAMPS = {
   },
   'elite-30': {
     id: 'elite-30',
-    fr: { name: 'Élite Performance Intensif', eyebrow: '30h / semaine', desc: 'Un stage haute intensité conçu pour comprimer des mois de progression en semaines concentrées de travail technique, physique et mental.', tags: ['Âges 15+'],
+    fr: { name: 'Élite Performance Intensif', eyebrow: '30h / semaine', desc: 'Un programme immersif et à haut volume pour les joueurs compétitifs qui veulent repousser leurs limites grâce à un tennis intensif, une préparation physique spécialisée et un coaching individuel.', tags: ['Âges 15+'],
       detail: `<p>Le stage Élite Performance 30h est notre offre la plus intensive, destinée aux joueurs de 15 ans et plus visant le circuit professionnel ou les classements nationaux.</p>
       <ul><li><strong>30 heures</strong> d'entraînement par semaine</li><li>Entraînement le soir inclus (préparation physique avancée)</li><li>Vidéo-analyse de match</li><li>Préparation mentale avec un spécialiste</li><li>Repas du midi et dîner inclus</li></ul>
       <p>Durée flexible : 1, 2 ou 3 semaines. Les lundis uniquement.</p>`
     },
-    en: { name: 'Élite Performance Intensive', eyebrow: '30h / week', desc: 'A high-intensity camp designed to compress months of progress into concentrated weeks of technical, physical and mental work.', tags: ['Ages 15+'],
+    en: { name: 'Élite Performance Intensive', eyebrow: '30h / week', desc: 'An immersive, high-volume training program for competitive players looking to push their limits through intensive tennis practice, specialised physical conditioning and individual coaching.', tags: ['Ages 15+'],
       detail: `<p>The Élite Performance 30h camp is our most intensive offering, aimed at players 15+ targeting the professional circuit or top national rankings.</p>
       <ul><li><strong>30 hours</strong> of training per week</li><li>Evening training sessions included (advanced physical preparation)</li><li>Match video analysis</li><li>Mental preparation with a specialist</li><li>Lunch and dinner included</li></ul>
       <p>Flexible duration: 1, 2 or 3 weeks. Mondays only.</p>`
@@ -176,9 +188,9 @@ const CAMPS = {
       <p>Very limited places per session (4 to 6 players maximum).</p>`
     },
     price: 2700, minAge: null, maxAge: null, multiWeek: false, sessions: [
-      { id: 's1', fr: '14–18 juillet 2025', en: 'July 14–18 2025', available: 4 },
-      { id: 's2', fr: '21–25 juillet 2025', en: 'July 21–25 2025', available: 2 },
-      { id: 's3', fr: '28 juillet – 1er août 2025', en: 'July 28 – Aug 1 2025', available: 6 },
+      { id: 's1', fr: '12–16 juillet 2027', en: 'July 12–16 2027', available: 4 },
+      { id: 's2', fr: '19–23 juillet 2027', en: 'July 19–23 2027', available: 2 },
+      { id: 's3', fr: '26–30 juillet 2027', en: 'July 26–30 2027', available: 6 },
     ]
   },
   'summer-tour': {
@@ -186,12 +198,12 @@ const CAMPS = {
     fr: { name: 'Summer Tour', eyebrow: '30h / semaine', desc: 'Un stage pour progresser et repousser vos limites en compétition.', tags: ['28 juin – 18 juillet', 'UTR 7.0+'],
       detail: `<p>Le Summer Tour est un stage compétitif unique en son genre : 3 semaines de formation intense combinant entraînement quotidien et participation à des tournois officiels.</p>
       <ul><li>30 heures d'entraînement par semaine</li><li>Participation à plusieurs tournois UTR (niveau 7.0+ requis)</li><li>Encadrement tactique et analyse de matchs</li><li>Hébergement et pension complète inclus</li><li>Transport inter-tournois assuré</li></ul>
-      <p><strong>Dates :</strong> 28 juin – 18 juillet 2025. Places très limitées.</p>`
+      <p><strong>Dates :</strong> 28 juin – 18 juillet 2027. Places très limitées.</p>`
     },
     en: { name: 'Summer Tour', eyebrow: '30h / week', desc: 'A camp to progress and push your limits in competition.', tags: ['28 Jun – 18 Jul', 'UTR 7.0+'],
       detail: `<p>The Summer Tour is a unique competitive camp: 3 weeks of intensive training combined with participation in official tournaments.</p>
       <ul><li>30 hours of training per week</li><li>Participation in multiple UTR tournaments (7.0+ rating required)</li><li>Tactical coaching and match analysis</li><li>Accommodation and full board included</li><li>Inter-tournament transport provided</li></ul>
-      <p><strong>Dates:</strong> 28 June – 18 July 2025. Very limited places.</p>`
+      <p><strong>Dates:</strong> 28 June – 18 July 2027. Very limited places.</p>`
     },
     price: 3590, minAge: null, maxAge: null, multiWeek: false, fixedDates: true,
     placesLeft: 5
@@ -201,14 +213,14 @@ const CAMPS = {
 const ANNUAL = {
   'high-level': {
     id: 'high-level',
-    fr: { name: 'Programme Haut Niveau', eyebrow: '22h / semaine', desc: 'Formation tennis haute performance à temps plein pour joueurs visant le circuit professionnel et les compétitions nationales de haut rang.', tags: [] },
-    en: { name: 'High-Level Programme', eyebrow: '22h / week', desc: 'Full-time high-performance training for players targeting the professional tour and top national competition.', tags: [] },
+    fr: { name: 'Programme Haut Niveau', eyebrow: '22h / semaine', desc: 'Un entraînement de tennis de haute performance à temps plein pour les joueurs visant le circuit professionnel et la compétition nationale de haut niveau.', tags: [] },
+    en: { name: 'High-Level Program', eyebrow: '22h / week', desc: 'Full-time, high-performance tennis training for players aiming for the professional circuit and top-level national competition.', tags: [] },
     priceFrom: 1650
   },
   'tennis-studies': {
     id: 'tennis-studies',
-    fr: { name: 'Tennis & Études', eyebrow: '13h / semaine', desc: 'Un programme équilibré combinant entraînement intensif avec un emploi du temps scolaire complet. Soutien académique Acadomia 8h–11h chaque jour.', tags: ['Acadomia inclus'] },
-    en: { name: 'Tennis & Studies', eyebrow: '13h / week', desc: 'A balanced programme combining intensive training with a full academic schedule. Acadomia academic support 8:00–11:00 every day.', tags: ['Acadomia included'] },
+    fr: { name: 'Tennis & Études', eyebrow: '13h / semaine', desc: 'Un programme équilibré alliant entraînement de tennis de haute performance, préparation physique et soutien scolaire personnalisé et structuré.', tags: ['Acadomia inclus'] },
+    en: { name: 'Tennis & Studies', eyebrow: '13h / week', desc: 'A balanced program combining high-performance tennis training, physical preparation and structured, personalized academic support.', tags: ['Acadomia included'] },
     priceFrom: 1380
   }
 };
@@ -216,7 +228,7 @@ const ANNUAL = {
 const ACCOMMODATION = {
   none: { fr: 'Sans hébergement', en: 'No accommodation', price: 0 },
   'garden-city': { fr: 'Garden & City', en: 'Garden & City', price: 400, perWeek: true },
-  'aquabella': { fr: 'Aquabella', en: 'Aquabella', price: null, tbc: true },
+  'set-hotel-spa': { fr: 'Set Hotel & Spa', en: 'Set Hotel & Spa', price: null, tbc: true },
 };
 
 // ─── State ───────────────────────────────────────────────────
@@ -338,18 +350,6 @@ function backBtn(fn) {
   </button>`;
 }
 
-  return `<div class="tom-banner">
-    <div class="tom-banner-text">
-      <strong>${tx('Une question ? Contactez Tom.', 'Have a question? Contact Tom.')}</strong>
-      ${tx('Vous souhaitez en savoir plus avant de vous inscrire ? Contactez Tom directement pour discuter du programme.', 'Want to learn more before applying? Contact Tom directly to discuss the programme.')}
-    </div>
-    <a href="${TOM_PHONE_HREF}" class="tom-phone-link">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      ${TOM_PHONE}
-    </a>
-  </div>`;
-}
-
 function cartPanelContent() {
   const items = getCartItems();
   const total = getCartTotal();
@@ -373,9 +373,9 @@ function cartPanelContent() {
   }
   const tomBox = `<div class="cart-tom">
     <div class="cart-tom-label">${tx('Une question ?', 'Have a question?')}</div>
-    <a href="${TOM_PHONE_HREF}" class="cart-tom-link">
+    <a href="${CONTACT_PHONE_HREF}" class="cart-tom-link">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      ${tx('Appelez Tom', 'Call Tom')} — ${TOM_PHONE}
+      ${tx('Contactez-nous', 'Contact us')} — ${CONTACT_PHONE}
     </a>
   </div>`;
   return `<div class="cart-title">${tx('Ma sélection', 'My selection')}</div>${content}${tomBox}`;
@@ -414,7 +414,7 @@ function getCartItems() {
   } else if (STATE.journey === 'annual') {
     if (STATE.annualId) {
       const p = ANNUAL[STATE.annualId];
-      items.push({ label: tx('Programme', 'Programme'), value: p[STATE.lang].name });
+      items.push({ label: tx('Programme', 'Program'), value: p[STATE.lang].name });
       if (STATE.startMonth) items.push({ label: tx('Début souhaité', 'Preferred start'), value: STATE.startMonth });
       if (STATE.duration) items.push({ label: tx('Durée', 'Duration'), value: STATE.duration === 'full' ? tx('Saison complète', 'Full season') : `${STATE.duration} ${tx('mois', 'months')}` });
       if (STATE.annualId === 'tennis-studies' && STATE.tournaments > 0) {
@@ -580,7 +580,7 @@ function goToCampStep2() {
     dateSection = `
       <div class="section-title">${tx('Dates du stage', 'Camp dates')}</div>
       <div class="info-block">
-        <div class="info-row"><span class="info-label">${tx('Dates', 'Dates')}</span><span class="info-val">28 ${tx('juin', 'June')} – 18 ${tx('juillet', 'July')} 2025</span></div>
+        <div class="info-row"><span class="info-label">${tx('Dates', 'Dates')}</span><span class="info-val">28 ${tx('juin', 'June')} – 18 ${tx('juillet', 'July')} 2027</span></div>
         <div class="info-row" style="margin-top:.4rem"><span class="info-label">${tx('Durée', 'Duration')}</span><span class="info-val">3 ${tx('semaines', 'weeks')}</span></div>
         <div class="info-row" style="margin-top:.4rem"><span class="info-label">${tx('Niveau', 'Level')}</span><span class="info-val">UTR 7.0+ (15/5)</span></div>
       </div>
@@ -842,7 +842,7 @@ function goToCampStep5(skipValidation) {
           <div class="review-title">${tx('RÉCAPITULATIF', 'SUMMARY')}</div>
           <div class="review-items">
             <div class="review-item"><span class="review-item-label">${tx('Stage', 'Camp')}</span><span class="review-item-value">${info.name}</span></div>
-            ${STATE.campId === 'summer-tour' ? `<div class="review-item"><span class="review-item-label">${tx('Dates', 'Dates')}</span><span class="review-item-value">28 juin – 18 juil. 2025</span></div>` : ''}
+            ${STATE.campId === 'summer-tour' ? `<div class="review-item"><span class="review-item-label">${tx('Dates', 'Dates')}</span><span class="review-item-value">28 juin – 18 juil. 2027</span></div>` : ''}
             ${STATE.campId !== 'summer-tour' && STATE.campId !== 'humanfab' ? `<div class="review-item"><span class="review-item-label">${tx('Durée', 'Duration')}</span><span class="review-item-value">${STATE.campWeeks} ${tx('sem.','wk')}</span></div>` : ''}
             ${STATE.campStartDate ? `<div class="review-item"><span class="review-item-label">${tx('Début', 'Start')}</span><span class="review-item-value">${STATE.campStartDate}</span></div>` : ''}
             <div class="review-item"><span class="review-item-label">${tx('Hébergement', 'Accommodation')}</span><span class="review-item-value">${accommName}</span></div>
@@ -937,9 +937,9 @@ function showCampSuccess() {
       </div>
       <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')}</p>
       <div>
-        <a href="${TOM_PHONE_HREF}" class="success-tom">
+        <a href="${CONTACT_PHONE_HREF}" class="success-tom">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          Tom — ${TOM_PHONE}
+          ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
         </a>
       </div>
     </div>
@@ -972,7 +972,7 @@ function toggleCampDetail(campId) {
 function showAnnualStep1() {
   STATE.renderFn = showAnnualStep1;
   STATE.step = 0;
-  const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
+  const steps = [tx('Programme', 'Program'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
 
   const cards = Object.values(ANNUAL).map(p => {
     const info = p[STATE.lang];
@@ -999,8 +999,8 @@ function showAnnualStep1() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 1 sur 4', 'Step 1 of 4')}</div>
-        <h2 class="step-heading">${tx('Choisissez votre programme.', 'Choose your programme.')}</h2>
-        <p class="step-sub">${tx('Programmes annuels pour joueurs à temps plein.', 'Year-round programmes for full-time players.')}</p>
+        <h2 class="step-heading">${tx('Choisissez votre programme.', 'Choose your program.')}</h2>
+        <p class="step-sub">${tx('Programmes annuels pour joueurs à temps plein.', 'Annual programs for full-time players.')}</p>
         <div class="program-items">${cards}</div>
         <div class="btn-row">
           <button class="btn-primary" onclick="goToAnnualStep2()" ${STATE.annualId ? '' : 'disabled'} id="annual1-next">${tx('Continuer', 'Continue')}</button>
@@ -1027,7 +1027,7 @@ function goToAnnualStep2() {
   if (!STATE.annualId) return;
   STATE.renderFn = goToAnnualStep2;
   STATE.step = 1;
-  const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
+  const steps = [tx('Programme', 'Program'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
   const p = ANNUAL[STATE.annualId];
 
   const months = [
@@ -1088,7 +1088,7 @@ function getDurationPrice() {
 function goToAnnualStep3() {
   STATE.renderFn = goToAnnualStep3;
   STATE.step = 2;
-  const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
+  const steps = [tx('Programme', 'Program'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
   const isTE = STATE.annualId === 'tennis-studies';
 
   let schoolSection = '';
@@ -1138,7 +1138,7 @@ function goToAnnualStep3() {
     <div class="step-layout">
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 3 sur 4', 'Step 3 of 4')}</div>
-        <h2 class="step-heading">${tx('Options du programme.', 'Programme options.')}</h2>
+        <h2 class="step-heading">${tx('Options du programme.', 'Program options.')}</h2>
         ${schoolSection}
         ${tournamentSection}
         <div class="section-title" style="margin-top:1.5rem">${tx('Hébergement', 'Accommodation')}</div>
@@ -1183,7 +1183,7 @@ function setAnnualAccomm(k) {
 function goToAnnualStep4() {
   STATE.renderFn = goToAnnualStep4;
   STATE.step = 3;
-  const steps = [tx('Programme', 'Programme'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
+  const steps = [tx('Programme', 'Program'), tx('Dates', 'Dates'), tx('Options', 'Options'), tx('Candidature', 'Application')];
   const p = ANNUAL[STATE.annualId];
 
   render(`
@@ -1227,7 +1227,7 @@ function goToAnnualStep4() {
         <div class="divider"></div>
         <div class="application-box">
           <h3>${tx('Envoyer ma candidature', 'Submit my application')}</h3>
-          <p>${tx('En envoyant ce formulaire, vous soumettez une demande d\'inscription. Cela ne constitue pas une confirmation d\'acceptation ni un engagement financier. Tom prendra contact avec vous pour discuter du programme et des prochaines étapes.', 'By submitting this form, you are making an application request. This does not constitute acceptance or a financial commitment. Tom will contact you to discuss the programme and next steps.')}</p>
+          <p>${tx('En envoyant ce formulaire, vous soumettez une demande d\'inscription. Cela ne constitue pas une confirmation d\'acceptation ni un engagement financier. Notre équipe prendra contact avec vous pour discuter du programme et des prochaines étapes.', 'By submitting this form, you are making an application request. This does not constitute acceptance or a financial commitment. Our team will contact you to discuss the programme and next steps.')}</p>
           <button class="btn-primary" onclick="submitApplication()">${tx('Envoyer ma candidature', 'Submit my application')}</button>
         </div>
       </div>
@@ -1256,11 +1256,11 @@ function submitApplication() {
         <div style="width:40px;height:1px;background:var(--color-blue)"></div>
       </div>
       <h2>${tx('Candidature envoyée.', 'Application submitted.')}</h2>
-      <p>${tx('Nous avons bien reçu votre demande. Tom vous contactera dans les prochains jours pour discuter du programme et des étapes suivantes.', 'We have received your request. Tom will contact you in the coming days to discuss the programme and next steps.')}</p>
+      <p>${tx('Nous avons bien reçu votre demande. Notre équipe vous contactera dans les prochains jours pour discuter du programme et des étapes suivantes.', 'We have received your request. Our team will contact you in the coming days to discuss the programme and next steps.')}</p>
       <p style="font-size:.8rem;color:var(--color-light);">${tx('La soumission de ce formulaire ne constitue pas une confirmation d\'inscription ni un engagement financier.', 'Submitting this form does not constitute confirmation of enrolment or a financial commitment.')}</p>
-      <a href="${TOM_PHONE_HREF}" class="success-tom" style="display:inline-flex;margin-top:1rem;">
+      <a href="${CONTACT_PHONE_HREF}" class="success-tom" style="display:inline-flex;margin-top:1rem;">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        Tom — ${TOM_PHONE}
+        ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
       </a>
     </div>
   `);
@@ -1282,7 +1282,8 @@ function showTrialStep() {
         <h2 class="step-heading">${tx('Essai 2 jours.', '2-day trial.')}</h2>
         <p class="step-sub">${tx('€150 · Payé en ligne · 2 jours consécutifs', '€150 · Paid online · 2 consecutive days')}</p>
         <div class="info-block" style="margin-bottom:1rem;">
-          <p style="font-size:.85rem;font-weight:300;">${tx('Découvrez l\'académie avec 2 jours d\'entraînement complet. Si vous vous inscrivez ensuite à un programme annuel, les €150 seront remboursés ou déduits de votre inscription.', "Discover the academy with 2 full days of training. If you subsequently enrol in a year-round programme, the €150 will be refunded or deducted from your fees.")}</p>
+          <p style="font-size:.85rem;font-weight:400;margin-bottom:.5rem;">${tx('Cet essai de 2 jours concerne uniquement les programmes annuels (Haut Niveau ou Tennis & Études). Il ne s\'applique pas aux stages.', 'This 2-day trial only applies to the annual programs (High-Level or Tennis & Studies). It cannot be booked for the camps.')}</p>
+          <p style="font-size:.85rem;font-weight:300;">${tx('Découvrez l\'académie avec 2 jours d\'entraînement complet. Si vous vous inscrivez ensuite à un programme annuel, les €150 seront remboursés ou déduits de votre inscription.', "Discover the academy with 2 full days of training. If you subsequently enrol in an annual program, the €150 will be refunded or deducted from your fees.")}</p>
         </div>
         <div class="section-title">${tx('Choisissez votre date de début', 'Choose your start date')}</div>
         <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Sélectionnez le premier jour de votre essai. Le deuxième jour sera le lendemain.', 'Select the first day of your trial. The second day will be the following day.')}</p>
@@ -1470,9 +1471,9 @@ function showSuccessFromUrl(params) {
         </div>
         <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Un questionnaire post-inscription vous sera envoyé par email pour finaliser votre profil.', 'A post-booking questionnaire will be sent by email to finalise your profile.')}</p>
         <div>
-          <a href="${TOM_PHONE_HREF}" class="success-tom">
+          <a href="${CONTACT_PHONE_HREF}" class="success-tom">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            Tom — ${TOM_PHONE}
+            ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
           </a>
         </div>
       </div>
@@ -1498,11 +1499,11 @@ function showSuccessFromUrl(params) {
           ${startDate ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Dates', 'Dates')}</span><span class="success-detail-value">${startDate}</span></div>` : ''}
           ${paid > 0 ? `<div class="success-detail-row"><span class="success-detail-label">${tx('Montant payé', 'Amount paid')}</span><span class="success-detail-value">€${paid.toLocaleString()}</span></div>` : ''}
         </div>
-        <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx("Si vous souhaitez rejoindre un programme annuel, les €150 seront remboursés ou déduits.", 'If you join a year-round programme, the €150 will be refunded or deducted.')}</p>
+        <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx("Si vous souhaitez rejoindre un programme annuel, les €150 seront remboursés ou déduits.", 'If you join an annual program, the €150 will be refunded or deducted.')}</p>
         <div>
-          <a href="${TOM_PHONE_HREF}" class="success-tom">
+          <a href="${CONTACT_PHONE_HREF}" class="success-tom">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.5 1.18 2 2 0 012.49 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.86-.86a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-            Tom — ${TOM_PHONE}
+            ${tx('Contactez-nous', 'Contact us')}: ${CONTACT_PHONE}
           </a>
         </div>
       </div>
