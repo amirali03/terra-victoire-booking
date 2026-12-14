@@ -1053,7 +1053,7 @@ function goToAnnualStep2() {
         <p class="hint mb-2">${tx('La saison court du 1er septembre au 31 août.', 'The season runs from 1 September to 31 August.')}</p>
         <div class="month-picker">${monthBtns}</div>
         <div class="section-title mt-5">${tx('Durée souhaitée', 'Desired duration')}</div>
-        <div class="week-selector">${durationBtns}</div>
+        <div class="week-selector duration-grid">${durationBtns}</div>
         ${STATE.duration && STATE.annualId ? `<p class="hint mt-2">${tx('Estimation', 'Estimate')}: <strong>${getDurationPrice()}</strong></p>` : ''}
         <div class="btn-row">
           <button class="btn-primary" onclick="goToAnnualStep3()">${tx('Continuer', 'Continue')}</button>

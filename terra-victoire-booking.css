@@ -1375,3 +1375,15 @@ textarea.field-input:focus { border-color: var(--dark); }
 .payment-opt-info { min-width: 0; }
 .price-from { display: block; font-family: var(--sans); font-size: var(--fs-2xs); font-weight: 400; letter-spacing: var(--ls-ui); text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 @media (max-width: 720px) { .program-item-price-big { text-align: left; } }
+
+/* Equal-width grids for month and duration pickers (no ragged rows) */
+.month-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.month-btn { text-align: center; min-width: 0; }
+.week-selector.duration-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.week-selector.duration-grid .week-btn { min-width: 0; flex: none; }
+.week-selector.duration-grid .week-btn:last-child { grid-column: 1 / -1; }
+@media (min-width: 721px) {
+  .month-picker { grid-template-columns: repeat(6, 1fr); }
+  .week-selector.duration-grid { grid-template-columns: repeat(3, 1fr); }
+  .week-selector.duration-grid .week-btn:last-child { grid-column: span 2; }
+}
