@@ -521,7 +521,7 @@ function showCampStep1() {
       const totalAvail = c.sessions.reduce((s, x) => s + x.available, 0);
       placesBadge = `<div class="places-badge"><span class="places-dot"></span>${totalAvail} ${tx('places restantes (toutes sessions)', 'places left (all sessions)')}</div>`;
     }
-    const priceLabel = c.pricePerWeek ? `€${c.pricePerWeek.toLocaleString()} <span style="font-size:0.9rem;font-weight:300;color:var(--muted)">/${tx('sem.','wk')}</span>` : c.price ? `€${c.price.toLocaleString()}` : '';
+    const priceLabel = c.pricePerWeek ? `€${c.pricePerWeek.toLocaleString()} <span class="muted-note">/${tx('sem.','wk')}</span>` : c.price ? `€${c.price.toLocaleString()}` : '';
     return `<div class="program-item${STATE.campId === c.id ? ' selected' : ''}" id="camp-card-${c.id}" onclick="selectCamp('${c.id}')">
       <div class="program-item-top">
         <div class="program-item-info">
@@ -589,10 +589,10 @@ function goToCampStep2() {
       <div class="section-title">${tx('Dates du stage', 'Camp dates')}</div>
       <div class="info-block">
         <div class="info-row"><span class="info-label">${tx('Dates', 'Dates')}</span><span class="info-val">28 ${tx('juin', 'June')} – 18 ${tx('juillet', 'July')} 2027</span></div>
-        <div class="info-row" style="margin-top:.4rem"><span class="info-label">${tx('Durée', 'Duration')}</span><span class="info-val">3 ${tx('semaines', 'weeks')}</span></div>
-        <div class="info-row" style="margin-top:.4rem"><span class="info-label">${tx('Niveau', 'Level')}</span><span class="info-val">UTR 7.0+ (15/5)</span></div>
+        <div class="info-row mt-2"><span class="info-label">${tx('Durée', 'Duration')}</span><span class="info-val">3 ${tx('semaines', 'weeks')}</span></div>
+        <div class="info-row mt-2"><span class="info-label">${tx('Niveau', 'Level')}</span><span class="info-val">UTR 7.0+ (15/5)</span></div>
       </div>
-      <div class="places-badge" style="margin-top:.5rem"><span class="places-dot"></span>${c.placesLeft} ${tx('places restantes', 'places left')}</div>`;
+      <div class="places-badge mt-2"><span class="places-dot"></span>${c.placesLeft} ${tx('places restantes', 'places left')}</div>`;
   } else if (STATE.campId === 'humanfab') {
     const sess = c.sessions.map(s => `
       <div class="session-item${STATE.campSession === s.id ? ' selected' : ''}" onclick="selectSession('${s.id}')">
@@ -609,8 +609,8 @@ function goToCampStep2() {
     dateSection = `
       <div class="section-title">${tx('Durée du stage', 'Camp duration')}</div>
       <div class="week-selector">${wks}</div>
-      <p style="margin-top:.5rem;font-size:.85rem;color:var(--color-light);">${tx('Total stage', 'Camp total')}: <strong>€${price.toLocaleString()}</strong></p>
-      <div class="section-title" style="margin-top:1.25rem">${tx('Date de début (lundi)', 'Start date (Monday)')}</div>
+      <p class="hint mt-2">${tx('Total stage', 'Camp total')}: <strong>€${price.toLocaleString()}</strong></p>
+      <div class="section-title mt-5">${tx('Date de début (lundi)', 'Start date (Monday)')}</div>
       <div class="date-field-wrap">
         <input id="camp-start" class="field-input" type="text" placeholder="${tx('Choisir un lundi', 'Pick a Monday')}" value="${STATE.campStartDate||''}">
       </div>`;
@@ -686,7 +686,7 @@ function goToCampStep3() {
         <div class="step-eyebrow">${tx('Étape 3 sur 5', 'Step 3 of 5')}</div>
         <h2 class="step-heading">${tx('Hébergement et options.', 'Accommodation and options.')}</h2>
         ${accommSection}
-        <div class="section-title" style="margin-top:1.5rem">${tx('Transport aéroport / gare', 'Airport / station transfer')}</div>
+        <div class="section-title mt-5">${tx('Transport aéroport / gare', 'Airport / station transfer')}</div>
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
@@ -769,12 +769,12 @@ function goToCampStep4() {
               <div class="checkbox-box"></div>
               <span class="checkbox-label">${tx("J'accepte les conditions d'annulation et de dépôt ci-dessus.", 'I accept the cancellation and deposit terms above.')} *</span>
             </label>
-            <label class="checkbox-item" style="margin-top:.5rem">
+            <label class="checkbox-item mt-2">
               <input type="checkbox" id="chk-gdpr" required>
               <div class="checkbox-box"></div>
               <span class="checkbox-label">${tx('Je consens au traitement de mes données personnelles par Terra Victoire pour gérer mon inscription.', 'I consent to Terra Victoire processing my personal data to manage my enrolment.')} *</span>
             </label>
-            <label class="checkbox-item" style="margin-top:.5rem">
+            <label class="checkbox-item mt-2">
               <input type="checkbox" id="chk-photo">
               <div class="checkbox-box"></div>
               <span class="checkbox-label">${tx("Je consens à l'utilisation de mon image dans les supports de communication de Terra Victoire (optionnel).", 'I consent to Terra Victoire using my image in marketing materials (optional).')}</span>
@@ -918,15 +918,15 @@ function goToCampStep5(skipValidation) {
           </div>
         </div>
 
-        <div class="btn-row" style="margin-top:1.5rem">
+        <div class="btn-row mt-5">
           <button id="camp-pay-btn" class="btn-primary" onclick="proceedToCheckout(this)">${tx('Payer avec Stripe', 'Pay with Stripe')}</button>
           <button class="select-btn" onclick="goToCampStep2()">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             ${tx('Modifier ma sélection', 'Edit my selection')}
           </button>
         </div>
-        <div id="checkout-error" style="display:none;margin-top:.75rem;padding:.75rem 1rem;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;color:#991b1b;font-size:.85rem;"></div>
-        <p style="font-size:.75rem;color:var(--color-light);margin-top:.75rem;">${tx('Paiement sécurisé via Stripe. Vous serez redirigé vers la page de paiement.', 'Secure payment via Stripe. You will be redirected to the payment page.')}</p>
+        <div id="checkout-error" class="form-error-box mt-3"></div>
+        <p class="hint hint-xs mt-3">${tx('Paiement sécurisé via Stripe. Vous serez redirigé vers la page de paiement.', 'Secure payment via Stripe. You will be redirected to the payment page.')}</p>
       </div>
       ${cartPanel()}
     </div>
@@ -983,7 +983,7 @@ function showAnnualStep1() {
           <div class="program-item-tags">${tags}</div>
         </div>
         <div class="program-item-right">
-          <div class="program-item-price-big">${tx('À partir de','From')} <br>€${p.priceFrom.toLocaleString()} <span style="font-size:0.9rem;font-weight:300;color:var(--muted)">/mois</span></div>
+          <div class="program-item-price-big">${tx('À partir de','From')} <br>€${p.priceFrom.toLocaleString()} <span class="muted-note">/mois</span></div>
           <div class="program-item-radio"></div>
         </div>
       </div>
@@ -1050,11 +1050,11 @@ function goToAnnualStep2() {
         <h2 class="step-heading">${tx('Date de début et durée.', 'Start date and duration.')}</h2>
         <p class="step-sub">${p[STATE.lang].name}</p>
         <div class="section-title">${tx('Mois de début souhaité', 'Preferred starting month')}</div>
-        <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('La saison court du 1er septembre au 31 août.', 'The season runs from 1 September to 31 August.')}</p>
+        <p class="hint mb-2">${tx('La saison court du 1er septembre au 31 août.', 'The season runs from 1 September to 31 August.')}</p>
         <div class="month-picker">${monthBtns}</div>
-        <div class="section-title" style="margin-top:1.5rem">${tx('Durée souhaitée', 'Desired duration')}</div>
+        <div class="section-title mt-5">${tx('Durée souhaitée', 'Desired duration')}</div>
         <div class="week-selector">${durationBtns}</div>
-        ${STATE.duration && STATE.annualId ? `<p style="margin-top:.5rem;font-size:.85rem;color:var(--color-light);">${tx('Estimation', 'Estimate')}: <strong>${getDurationPrice()}</strong></p>` : ''}
+        ${STATE.duration && STATE.annualId ? `<p class="hint mt-2">${tx('Estimation', 'Estimate')}: <strong>${getDurationPrice()}</strong></p>` : ''}
         <div class="btn-row">
           <button class="btn-primary" onclick="goToAnnualStep3()">${tx('Continuer', 'Continue')}</button>
         </div>
@@ -1110,7 +1110,7 @@ function goToAnnualStep3() {
   if (isTE) {
     tournamentSection = `
       <div class="section-title">${tx('Soutien tournois (optionnel)', 'Tournament support (optional)')}</div>
-      <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.4rem;">€75 ${tx('par tournoi', 'per tournament')} · 0–16 tournois</p>
+      <p class="hint mb-2">€75 ${tx('par tournoi', 'per tournament')} · 0–16 tournois</p>
       <div class="counter-wrap">
         <button class="counter-btn" onclick="setTournaments(Math.max(0,STATE.tournaments-1))">−</button>
         <span class="counter-value" id="tournament-count">${STATE.tournaments}</span>
@@ -1138,9 +1138,9 @@ function goToAnnualStep3() {
         <h2 class="step-heading">${tx('Options du programme.', 'Program options.')}</h2>
         ${schoolSection}
         ${tournamentSection}
-        <div class="section-title" style="margin-top:1.5rem">${tx('Hébergement', 'Accommodation')}</div>
+        <div class="section-title mt-5">${tx('Hébergement', 'Accommodation')}</div>
         <div class="accomm-cards">${accommOpts}</div>
-        <div class="section-title" style="margin-top:1.5rem">${tx('Transport aéroport / gare', 'Airport / station transfer')}</div>
+        <div class="section-title mt-5">${tx('Transport aéroport / gare', 'Airport / station transfer')}</div>
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
@@ -1190,7 +1190,7 @@ function goToAnnualStep4() {
       <div class="step-content">
         <div class="step-eyebrow">${tx('Étape 4 sur 4', 'Step 4 of 4')}</div>
         <h2 class="step-heading">${tx('Votre candidature.', 'Your application.')}</h2>
-        <p class="step-sub" style="margin-bottom:1.5rem;">${tx('Aucun paiement en ligne requis. Votre dossier sera étudié par notre équipe.', 'No online payment required. Your application will be reviewed by our team.')}</p>
+        <p class="step-sub mb-5">${tx('Aucun paiement en ligne requis. Votre dossier sera étudié par notre équipe.', 'No online payment required. Your application will be reviewed by our team.')}</p>
         <div class="form-grid">
           <div class="field">
             <label class="field-label">${tx('Prénom et nom du joueur', "Player's full name")} <span>*</span></label>
@@ -1287,16 +1287,16 @@ function showTrialStep() {
         <div class="step-eyebrow">${tx('Étape 1 sur 3', 'Step 1 of 3')}</div>
         <h2 class="step-heading">${tx('Essai 2 jours.', '2-day trial.')}</h2>
         <p class="step-sub">${tx('€150 · Payé en ligne · 2 jours consécutifs', '€150 · Paid online · 2 consecutive days')}</p>
-        <div class="info-block" style="margin-bottom:1rem;">
-          <p style="font-size:.85rem;font-weight:400;margin-bottom:.5rem;">${tx('Cet essai de 2 jours concerne uniquement les programmes annuels (Haut Niveau ou Tennis & Études). Il ne s\'applique pas aux stages.', 'This 2-day trial only applies to the annual programs (High-Level or Tennis & Studies). It cannot be booked for the camps.')}</p>
-          <p style="font-size:.85rem;font-weight:300;">${tx('Découvrez l\'académie avec 2 jours d\'entraînement complet. Si vous vous inscrivez ensuite à un programme annuel, les €150 seront remboursés ou déduits de votre inscription.', "Discover the academy with 2 full days of training. If you subsequently enrol in an annual program, the €150 will be refunded or deducted from your fees.")}</p>
+        <div class="info-block mb-4">
+          <p class="info-text info-text-strong mb-2">${tx('Cet essai de 2 jours concerne uniquement les programmes annuels (Haut Niveau ou Tennis & Études). Il ne s\'applique pas aux stages.', 'This 2-day trial only applies to the annual programs (High-Level or Tennis & Studies). It cannot be booked for the camps.')}</p>
+          <p class="info-text">${tx('Découvrez l\'académie avec 2 jours d\'entraînement complet. Si vous vous inscrivez ensuite à un programme annuel, les €150 seront remboursés ou déduits de votre inscription.', "Discover the academy with 2 full days of training. If you subsequently enrol in an annual program, the €150 will be refunded or deducted from your fees.")}</p>
         </div>
         <div class="section-title">${tx('Choisissez votre date de début', 'Choose your start date')}</div>
-        <p style="font-size:.8rem;color:var(--color-light);margin-bottom:.5rem;">${tx('Sélectionnez le premier jour de votre essai. Le deuxième jour sera le lendemain.', 'Select the first day of your trial. The second day will be the following day.')}</p>
-        <div class="date-field-wrap" style="max-width:300px;">
+        <p class="hint mb-2">${tx('Sélectionnez le premier jour de votre essai. Le deuxième jour sera le lendemain.', 'Select the first day of your trial. The second day will be the following day.')}</p>
+        <div class="date-field-wrap date-field-wrap-narrow">
           <input id="trial-start" class="field-input" type="text" placeholder="${tx('Choisir une date', 'Pick a date')}">
         </div>
-        <div class="section-title" style="margin-top:1.5rem">${tx('Transport aéroport / gare (optionnel)', 'Airport / station transfer (optional)')}</div>
+        <div class="section-title mt-5">${tx('Transport aéroport / gare (optionnel)', 'Airport / station transfer (optional)')}</div>
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
@@ -1391,8 +1391,8 @@ function goToTrialPayment() {
         <div class="btn-row">
           <button id="trial-pay-btn" class="btn-primary" onclick="sendWebhookAndCheckout('stripe_checkout', { payment_step: 'redirect_to_stripe' }, this)">${tx('Payer €'+total+' avec Stripe', 'Pay €'+total+' with Stripe')}</button>
         </div>
-        <div id="checkout-error" style="display:none;margin-top:.75rem;padding:.75rem 1rem;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;color:#991b1b;font-size:.85rem;"></div>
-        <p style="font-size:.75rem;color:var(--color-light);margin-top:.75rem;">${tx('Paiement sécurisé via Stripe.', 'Secure payment via Stripe.')}</p>
+        <div id="checkout-error" class="form-error-box mt-3"></div>
+        <p class="hint hint-xs mt-3">${tx('Paiement sécurisé via Stripe.', 'Secure payment via Stripe.')}</p>
       </div>
       ${cartPanel()}
     </div>
