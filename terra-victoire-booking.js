@@ -2,6 +2,7 @@
 // TERRA VICTOIRE BOOKING ENGINE
 // ═══════════════════════════════════════════════════
 
+const TRANSFER_PRICE = 75; // return taxi transfer, EUR
 const CONTACT_PHONE = '+33 6 12 34 56 78';
 const CONTACT_PHONE_HREF = 'tel:+33612345678';
 const MAKE_WEBHOOK = 'https://hook.eu1.make.com/6xafqkht62wspddnucimsihmjo2pb261';
@@ -167,7 +168,7 @@ const CAMPS = {
       <ul><li><strong>20 hours</strong> of training per week</li><li>Daily technical, physical and mental work</li><li>Individual follow-up by certified coaches</li><li>Groups of 4 to 6 players of homogeneous level</li><li>Lunch included</li></ul>
       <p>Flexible duration: 1, 2 or 3 weeks. Mondays only.</p>`
     },
-    pricePerWeek: 850, minAge: 10, maxAge: 15, multiWeek: true,
+    pricePerWeek: 850, minAge: 10, maxAge: null, multiWeek: true,
   },
   'elite-30': {
     id: 'elite-30',
@@ -418,7 +419,7 @@ function getCartItems() {
       const aPrice = a.perWeek ? a.price * (STATE.campWeeks || 1) : a.price;
       items.push({ label: a[STATE.lang], value: a.tbc ? tx('TBC', 'TBC') : `€${(aPrice||0).toLocaleString()}` });
     }
-    if (STATE.transfer) items.push({ label: tx('Transport', 'Transfer'), value: '€50' });
+    if (STATE.transfer) items.push({ label: tx('Transport', 'Transfer'), value: '€' + TRANSFER_PRICE });
   } else if (STATE.journey === 'annual') {
     if (STATE.annualId) {
       const p = ANNUAL[STATE.annualId];
@@ -429,17 +430,17 @@ function getCartItems() {
         items.push({ label: tx('Tournois', 'Tournaments'), value: `${STATE.tournaments} × €75 = €${STATE.tournaments * 75}` });
       }
     }
-    if (STATE.transfer) items.push({ label: tx('Transport', 'Transfer'), value: '€50' });
+    if (STATE.transfer) items.push({ label: tx('Transport', 'Transfer'), value: '€' + TRANSFER_PRICE });
   } else if (STATE.journey === 'trial') {
     items.push({ label: tx('Essai 2 jours', '2-day trial'), value: '€150' });
     if (STATE.campStartDate) items.push({ label: tx('Dates', 'Dates'), value: STATE.campStartDate });
-    if (STATE.transfer) items.push({ label: tx('Transport', 'Transfer'), value: '€50' });
+    if (STATE.transfer) items.push({ label: tx('Transport', 'Transfer'), value: '€' + TRANSFER_PRICE });
   }
   return items;
 }
 
 function getCartTotal() {
-  if (STATE.journey === 'trial') return 150 + (STATE.transfer ? 50 : 0);
+  if (STATE.journey === 'trial') return 150 + (STATE.transfer ? TRANSFER_PRICE : 0);
   if (STATE.journey === 'annual') return 0;
   if (!STATE.campId) return 0;
   let base = 0;
@@ -447,7 +448,7 @@ function getCartTotal() {
   else if (STATE.campId === 'humanfab') base = 2700;
   else base = CAMPS[STATE.campId].pricePerWeek * (STATE.campWeeks || 1);
   if (STATE.accomm === 'garden-city') base += 400 * (STATE.campId === 'humanfab' ? 1 : (STATE.campWeeks || 1));
-  if (STATE.transfer) base += 50;
+  if (STATE.transfer) base += TRANSFER_PRICE;
   return base;
 }
 
@@ -690,7 +691,7 @@ function goToCampStep3() {
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
-          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')}: €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
+          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')}: €${TRANSFER_PRICE}<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
         </label>
         <div class="transfer-extra${STATE.transfer?' visible':''}" id="transfer-extra">
           <div class="form-grid">
@@ -887,7 +888,7 @@ function goToCampStep5(skipValidation) {
             ${STATE.campId !== 'summer-tour' && STATE.campId !== 'humanfab' ? `<div class="review-item"><span class="review-item-label">${tx('Durée', 'Duration')}</span><span class="review-item-value">${STATE.campWeeks} ${tx(STATE.campWeeks===1?'semaine':'semaines', STATE.campWeeks===1?'week':'weeks')}</span></div>` : ''}
             ${STATE.campStartDate ? `<div class="review-item"><span class="review-item-label">${tx('Début', 'Start')}</span><span class="review-item-value">${STATE.campStartDate}</span></div>` : ''}
             <div class="review-item"><span class="review-item-label">${tx('Hébergement', 'Accommodation')}</span><span class="review-item-value">${accommName}</span></div>
-            ${STATE.transfer ? `<div class="review-item"><span class="review-item-label">${tx('Transport', 'Transfer')}</span><span class="review-item-value">€50</span></div>` : ''}
+            ${STATE.transfer ? `<div class="review-item"><span class="review-item-label">${tx('Transport', 'Transfer')}</span><span class="review-item-value">€${TRANSFER_PRICE}</span></div>` : ''}
             <div class="review-divider"></div>
           </div>
           <div class="review-total"><span>${tx('Total', 'Total')}</span><span>€${total.toLocaleString()}</span></div>
@@ -1144,7 +1145,7 @@ function goToAnnualStep3() {
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
-          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')}: €50<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
+          <span class="checkbox-label">${tx('Transfert aller-retour', 'Return transfer')}: €${TRANSFER_PRICE}<small>${tx('Optionnel. Navette aéroport ou gare.', 'Optional. Airport or train station shuttle.')}</small></span>
         </label>
         <div class="btn-row">
           <button class="btn-primary" onclick="goToAnnualStep4()">${tx('Continuer vers la candidature', 'Continue to application')}</button>
@@ -1300,7 +1301,7 @@ function showTrialStep() {
         <label class="checkbox-item">
           <input type="checkbox" id="chk-transfer" ${STATE.transfer?'checked':''}>
           <div class="checkbox-box"></div>
-          <span class="checkbox-label">${tx('Transfert aller-retour : €50', 'Return transfer: €50')}</span>
+          <span class="checkbox-label">${tx('Transfert aller-retour : €' + TRANSFER_PRICE, 'Return transfer: €' + TRANSFER_PRICE)}</span>
         </label>
         <div class="btn-row">
           <button class="btn-primary" onclick="goToTrialStep2()">${tx('Continuer', 'Continue')}</button>
@@ -1383,7 +1384,7 @@ function goToTrialPayment() {
           <div class="review-items">
             <div class="review-item"><span class="review-item-label">${tx('Essai', 'Trial')}</span><span class="review-item-value">2 ${tx('jours', 'days')}, €150</span></div>
             ${STATE.campStartDate ? `<div class="review-item"><span class="review-item-label">${tx('Dates', 'Dates')}</span><span class="review-item-value">${STATE.campStartDate}</span></div>` : ''}
-            ${STATE.transfer ? `<div class="review-item"><span class="review-item-label">${tx('Transport', 'Transfer')}</span><span class="review-item-value">€50</span></div>` : ''}
+            ${STATE.transfer ? `<div class="review-item"><span class="review-item-label">${tx('Transport', 'Transfer')}</span><span class="review-item-value">€${TRANSFER_PRICE}</span></div>` : ''}
             <div class="review-divider"></div>
           </div>
           <div class="review-total"><span>${tx('Total', 'Total')}</span><span>€${total}</span></div>
@@ -1407,6 +1408,13 @@ function goToTrialPayment() {
 // ════════════════════════════════════
 function handleUrlParams() {
   const params = new URLSearchParams(window.location.search);
+
+  // Language: ?lang=en|fr wins; otherwise follow the parent page (an /en/ page opens in English)
+  let startLang = params.get('lang');
+  if (startLang !== 'en' && startLang !== 'fr') {
+    try { startLang = /^https?:\/\/[^/]+\/en(\/|$|\?)/i.test(document.referrer) ? 'en' : null; } catch (e) { startLang = null; }
+  }
+  if (startLang) setLang(startLang);
 
   // ── Stripe success redirect ──────────────────────────────────
   // Make encodes booking data as query params in the Stripe success_url
