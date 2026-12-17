@@ -1412,7 +1412,14 @@ function handleUrlParams() {
   // Language: ?lang=en|fr wins; otherwise follow the parent page (an /en/ page opens in English)
   let startLang = params.get('lang');
   if (startLang !== 'en' && startLang !== 'fr') {
-    try { startLang = /^https?:\/\/[^/]+\/en(\/|$|\?)/i.test(document.referrer) ? 'en' : null; } catch (e) { startLang = null; }
+    try {
+      // Webflow localization: /fr/choose-your-program is French, /choose-your-program is English.
+      // Browsers often send only the origin as referrer, so this is a fallback: the embed should pass ?lang=.
+      const ref = new URL(document.referrer);
+      if (/^\/fr(\/|$)/i.test(ref.pathname)) startLang = 'fr';
+      else if (ref.pathname.length > 1) startLang = 'en';
+      else startLang = null;
+    } catch (e) { startLang = null; }
   }
   if (startLang) setLang(startLang);
 
