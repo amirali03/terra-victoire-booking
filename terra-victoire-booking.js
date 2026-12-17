@@ -1499,7 +1499,7 @@ function showSuccessFromUrl(params) {
       detailRow(tx('Hébergement', 'Accommodation'), escHtml(g('acc'))),
       g('transfer') === 'true' ? detailRow(tx('Transport', 'Transfer'), tx('Aller-retour aéroport / gare', 'Airport / station return')) : '',
       total > 0 ? detailRow(tx('Prix total', 'Total price'), eur(total)) : '',
-      paid > 0 ? detailRow(tx('Montant payé', 'Amount paid'), eur(paid)) : '',
+      paid > 0 ? detailRow(tx('Montant du paiement', 'Payment amount'), eur(paid)) : '',
       remaining > 0 ? detailRow(tx('Solde restant', 'Remaining balance'), eur(remaining) + ' ' + tx('(dû le premier jour du stage)', '(due on the first day of the camp)')) : ''
     ],
     note: isTrial
