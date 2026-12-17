@@ -30,9 +30,9 @@ function buildPayload(eventType, extraData = {}) {
   let campFixedDates = null;
   if (STATE.journey === 'camps' && STATE.campId === 'humanfab' && STATE.campSession) {
     const sess = (CAMPS.humanfab.sessions || []).find(x => x.id === STATE.campSession);
-    if (sess) campFixedDates = sess.en;
+    if (sess) campFixedDates = tx(sess.fr || sess.en, sess.en);
   } else if (STATE.journey === 'camps' && STATE.campId === 'summer-tour') {
-    campFixedDates = 'June 28 - July 18 2027';
+    campFixedDates = tx('28 juin - 18 juillet 2027', 'June 28 - July 18 2027');
   }
   const productDescription = [STATE.playerName, STATE.campStartDate || STATE.startMonth].filter(Boolean).join(' - ');
 
