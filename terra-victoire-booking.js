@@ -1481,7 +1481,8 @@ function showSuccessFromUrl(params) {
   const lang = g('lang');
   if (lang === 'fr' || lang === 'en') STATE.lang = lang;
   document.documentElement.lang = STATE.lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === STATE.lang));
+  const langBar = document.querySelector('.lang-bar');
+  if (langBar) langBar.style.display = 'none'; // language comes from the booking, no toggle on the success page
   STATE.renderFn = () => showSuccessFromUrl(params);
 
   const isTrial = g('journey') === 'trial';
